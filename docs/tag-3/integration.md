@@ -8,8 +8,8 @@ Am Ende des Tages hast du:
 
 - Ein **Admin-Panel** mit Dropdown zur Sensor-Auswahl.
 - Die echte **API-URL** als Ziel (nicht mehr `../api/`).
-- Den **V2-Fallback** aktiv getestet (Server killen,
-  Offline-Modus).
+- Den **V2-Fallback** aktiv getestet (nur API-Anfragen stören,
+  lokalen Live Server und Datei erreichbar lassen).
 - Das **Layout finalisiert** – passt für die Demo am Tag 5.
 
 Du arbeitest im **Hauptprojekt** `app/` weiter.
@@ -21,7 +21,7 @@ Du arbeitest im **Hauptprojekt** `app/` weiter.
 - Die **API-URL** (vom Trainer aus dem
   [Trainer-Briefing](https://github.com/HeiligerG/ae-trainer-briefing))
   ist dir bekannt, z. B.
-  `http://<trainer-box>:3000`.
+  `http://<host>:8080/api/v1`.
 - Eine **Seriennummer** zum Testen (z. B. `DEMO-001`).
 - Browser-Konsole offen (F12).
 
@@ -38,11 +38,11 @@ Du arbeitest im **Hauptprojekt** `app/` weiter.
 
 ## Schritt 1 – Sensor-Dropdown im HTML
 
-**Lernziel**: Du kannst ein `<select>` mit einer Default-
-**leeren** Option anlegen.
+**Lernziel**: Du kannst ein `<select>` mit einer bekannten
+Demo-Option als Default anlegen.
 
 **Was passiert**: Über den beiden Karten erscheint ein
-Dropdown mit "Sensor wählen".
+Dropdown mit "DEMO-001 (Demo / Datei)".
 
 ### Datei
 
@@ -51,7 +51,7 @@ In `index.html`, **vor** `<main>` (oder oben in `<main>`):
 ```html
 <header>
   <select id="sensor-select">
-    <option value="">Sensor wählen</option>
+    <option value="DEMO-001">DEMO-001 (Demo / Datei)</option>
   </select>
 </header>
 ```
@@ -82,17 +82,32 @@ eine **Konstante oben** ziehen.
 In `script.js`, **ganz oben**:
 
 ```javascript
-const API_BASE = 'http://<trainer-box>:3000';
+const API_BASE = 'http://<host>:8080/api/v1';
 ```
 
-> Ersetze `<trainer-box>` durch die echte URL, die der Trainer
-> dir gibt.
+> Ersetze `<host>` durch den Hostnamen oder die IP der gewählten
+> Plattform vom Trainer. `API_BASE` enthält Port und `/api/v1`,
+> aber noch keinen `/sensors/...`-Endpunkt. `localhost` wäre dein
+> eigener Laptop, nicht der entfernte Plattformhost.
 
 Im bestehenden `getBundles`, ersetze die URL-Zeile:
 
 ```javascript
 const url = `${API_BASE}/sensors/${serial}/readings?page=1&page_size=10`;
 ```
+
+Ergänze im bestehenden `catch` von `getBundles` vor dem Laden
+der Datei diese Zeile:
+
+```javascript
+document.getElementById('sensor-select').value = 'DEMO-001';
+```
+
+Die Datei enthält die Demo-Daten aus Tag 2, nicht Messwerte des
+zuletzt gewählten anderen Sensors. Beim Fallback springt die
+Auswahl deshalb auf den klar bezeichneten Demo-/Dateieintrag
+zurück. Die Konsolenwarnung zeigt, dass die Datei verwendet wird.
+Beide Ladepfade geben weiterhin unverändert `data.items` zurück.
 
 ### Probier es aus
 
@@ -113,7 +128,7 @@ Server down ist, kommt die gewohnte Fallback-Warnung.
 ein Dropdown einfügen.
 
 **Was passiert**: Das Dropdown zeigt jetzt eine Liste echter
-Sensoren vom Server (oder zumindest die Default-Option, wenn
+Sensoren vom Server (oder zumindest die Demo-/Dateioption, wenn
 der Server down ist).
 
 ### Datei
@@ -125,35 +140,46 @@ async function fillSensors() {
   try {
     const response = await fetch(`${API_BASE}/sensors`);
     if (!response.ok) throw new Error('Sensors API ' + response.status);
-    const sensors = await response.json();
+    const data = await response.json();
 
     const select = document.getElementById('sensor-select');
-    select.replaceChildren();
+    const selectedSerial = select.value;
+    const demoOption = select.querySelector('option[value="DEMO-001"]');
+    select.replaceChildren(demoOption);
 
-    sensors.forEach(s => {
+    data.items.forEach(s => {
+      if (s.serial_number === 'DEMO-001') return;
       const opt = document.createElement('option');
-      opt.value = s.serial;
-      opt.textContent = s.room || s.serial;
+      opt.value = s.serial_number;
+      opt.textContent = s.serial_number;
       select.appendChild(opt);
     });
+    select.value = selectedSerial;
   } catch (e) {
     console.warn('Sensor-Liste nicht ladbar:', e);
   }
 }
-
-fillSensors();
 ```
+
+`items` ist die Sensorliste; `serial_number` ist Wert und
+Beschriftung. Die bekannte Demo-Option bleibt erhalten und
+ausgewählt. `selectedSerial` erhält die aktuelle Auswahl auch dann,
+wenn eine verspätete Listenantwort nach dem Start eintrifft.
+Wir wählen nicht automatisch den ersten anderen
+Sensor, während noch Demo-Daten angezeigt werden. Den einmaligen
+Startaufruf ergänzen wir zusammen mit dem Haupt-Aufruf in Schritt 4.
 
 ### Probier es aus
 
-Speichern, Browser neu laden. Wenn der Trainer-Server läuft:
-das Dropdown zeigt Einträge wie "Büro 3.04 / DEMO-001". Wenn
-nicht: nur die "Sensor wählen"-Default-Option.
+Speichern, Browser neu laden und in der Konsole `fillSensors()`
+zum Testen aufrufen. Wenn der Trainer-Server läuft:
+das Dropdown zeigt Seriennummern neben dem Demo-/Dateieintrag.
+Wenn nicht: nur die Demo-/Dateioption.
 
 ### Was schiefgehen kann
 
-- **Dropdown bleibt leer**. Server nicht erreichbar –
-  erwartetes Verhalten bei Tag 2-Fallback.
+- **Nur Demo-/Dateioption sichtbar**. Sensorliste nicht erreichbar –
+  die Messwerte werden trotzdem separat geladen.
 - **`replaceChildren is not a function`**. Browser zu alt.
 
 ---
@@ -173,28 +199,66 @@ In `script.js`, **ersetze** den Haupt-Aufruf am Ende:
 ```javascript
 const select = document.getElementById('sensor-select');
 
-select.addEventListener('change', () => {
-  const serial = select.value;
-  if (!serial) return;
-  getBundles(serial).then(items => {
+async function loadAndRender(serial) {
+  if (!serial || select.disabled) return;
+  select.disabled = true;
+  try {
+    const items = await getBundles(serial);
     showCurrent(items);
     renderHistory(items);
     showStatus(items);
-  });
+  } catch (error) {
+    console.warn('Daten konnten nicht geladen werden:', error);
+  } finally {
+    select.disabled = false;
+  }
+}
+
+select.addEventListener('change', () => {
+  loadAndRender(select.value);
 });
+
+fillSensors();
+loadAndRender('DEMO-001');
 ```
+
+Dieser **eine initiale Messwertaufruf** ersetzt den Haupt-Aufruf
+von Tag 2. Er wartet nicht auf `fillSensors`: Auch beim frischen
+Start ohne Sensorliste erreicht die App die Dateidaten. Verwende
+die vom Trainer bestätigte Demo-Seriennummer; im Beispiel ist es
+`DEMO-001`. Falls sie anders lautet, ersetze **alle** Vorkommen:
+in der HTML-Default-Option (Wert und Beschriftung), im
+`querySelector` und im Überspringen des Demo-Eintrags in
+`fillSensors`, im `catch` von `getBundles`, im Startaufruf und
+in den Konsolentests. Die Beispieldatei muss zu diesem Demo gehören.
+
+`loadAndRender` sperrt die Auswahl **vor** dem ersten `await`
+bis nach dem gesamten Abruf inklusive Datei-Fallback und Darstellung.
+Der Guard überspringt weitere Aufrufe währenddessen. So kann weder
+die Startantwort noch eine langsamere Antwort einen neu gewählten
+Sensor überschreiben. `finally` gibt die Auswahl auch dann frei,
+wenn API **und** Datei fehlschlagen; eine zusätzliche Fehler-UI ist
+nicht nötig. Auch der Start benutzt dieselbe Funktion.
 
 ### Probier es aus
 
 Im Dropdown einen Sensor wählen. Karten und Verlauf
 aktualisieren sich.
 
+Mit gedrosselten API-Anfragen prüfen: Schon während des initialen
+Abrufs ist das Dropdown gesperrt; auch bei einem späteren Wechsel
+bleibt es bis nach dem Datei-Fallback gesperrt. Zum Fehlerpfad die
+API gezielt blockieren und `data.json` kurz umbenennen: Trotz
+Konsolenfehler muss die Auswahl wieder bedienbar werden. Danach
+Dateiname und API-Adresse/Blockierung unbedingt wiederherstellen.
+
 ### Was schiefgehen kann
 
 - **`change` wird nicht ausgelöst**. Browser hat den Tab nicht
   neu geladen. **`F5` drücken**.
-- **`Cannot read property 'value' of null`**. Dropdown hat
-  noch keine `option`s – Server ist down.
+- **`Cannot read property 'value' of null`**. Das `<select>`
+  fehlt oder seine ID stimmt nicht; eine fehlende Sensorliste
+  macht das vorhandene HTML-Element nicht zu `null`.
 
 ---
 
@@ -205,23 +269,34 @@ wirklich greift.
 
 **Was passiert**: Du weisst, **wie** du den Fallback siehst.
 
-### Test-Variante A: Server killen
+### Test-Variante A: API-Anfragen gezielt blockieren
 
 1. App ist offen, Daten kommen vom Server, Konsole zeigt
    **keine** Warnung.
-2. Frage den Trainer, ob er den Server kurz stoppen darf.
-3. Browser-Tab mit der App neu laden.
+2. Blockiere in den DevTools nur Anfragen an
+   `http://<host>:8080/api/v1/*` (Request Blocking).
+   Lasse den lokalen Live Server und `data.json` erreichbar.
+3. Wechsle zuerst den Sensor nach einem Live-Lauf und lade
+   danach die Seite frisch neu, nun auch ohne Sensorliste.
 4. Konsolen-Warnung erscheint:
    `API nicht erreichbar, fallback auf data.json: …`.
-5. Daten kommen aus `data.json`.
+5. Daten kommen aus `data.json`; ausgewählt ist der Demo-/Dateieintrag.
+6. Hebe die Blockierung auf und prüfe den Live-Aufruf erneut.
 
-### Test-Variante B: DevTools-Offline
+### Test-Variante B: Temporär falsche API-Basisadresse
 
 1. App ist offen.
-2. F12 → Tab **Network** → Dropdown **"Online"** → wähle
-   **"Offline"**.
-3. Browser-Tab neu laden.
-4. Konsolen-Warnung erscheint. Daten aus `data.json`.
+2. Notiere die Originaladresse und setze `API_BASE` vorübergehend
+   auf `http://<host>:8080/api-test-nicht-vorhanden`.
+3. Speichern und frisch neu laden: Auch ohne Sensorliste müssen
+   Karten, Verlauf und Status aus `data.json` erscheinen.
+4. Konsolen-Warnung erscheint; die Auswahl zeigt den Demo-/Dateieintrag.
+5. Stelle die Originaladresse wieder her und prüfe den Live-Aufruf.
+
+Der vollständige Browser-Offline-Modus blockiert unter Umständen
+auch App und Datei. Er ist deshalb kein verlässlicher Test dieses
+Datei-Fallbacks. Ein erfolgreicher API-Aufruf mit alten Messwerten
+ist ebenfalls kein API-Ausfall.
 
 ### Was du dokumentierst
 
@@ -365,4 +440,4 @@ komplett**.
 - Trainer (1:1).
 - [Theorie-Happen Tag 3](../tag-3/index.md).
 - [Fallback-Strategie-Doku](../projekt/fallback-strategie.md).
-- [Trainer-Briefing: Demo-Sensor einrichten](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/demo-sensor.md).
+- [Trainer-Briefing: Demo-Sensor einrichten](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/demo-sensor.md).

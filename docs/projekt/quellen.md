@@ -105,7 +105,10 @@ Standard-Anlaufstelle. Sie hat Tutorials, Live-Editor
 - [JSON.stringify](https://www.w3schools.com/js/js_json_stringify.asp) –
   JavaScript-Objekt → JSON-String
 
-### LocalStorage (für deine Snapshot-Fallback-Strategie)
+### LocalStorage (optionales Nachschlagewerk, kein Pflicht-Fallback)
+
+Der Pflichtpfad lädt API → `data.json`, ohne `localStorage`.
+Die folgenden Links sind nur für eine freiwillige Erweiterung gedacht.
 
 - [localStorage](https://www.w3schools.com/jsref/prop_win_localstorage.asp)
   – Browser-seitige Persistenz

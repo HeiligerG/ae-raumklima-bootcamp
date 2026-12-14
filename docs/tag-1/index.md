@@ -7,7 +7,8 @@
 ## Tagesziel
 
 Am Ende des Tages hast du ein lauffähiges Dashboard-Grundlayout
-– reines HTML und CSS, noch ohne JavaScript und ohne Backend.
+– HTML und CSS mit kleinen JS-Funktionen für Werte und zwei
+Verlaufsbeispiele, noch ohne Backend.
 Du hast gesehen, was eine Web-App ist, und kannst sie im Browser
 anzeigen.
 
@@ -41,7 +42,8 @@ anzeigen.
 
 ## Was baust du heute?
 
-- [Übung: Raumkarte](uebung-raumkarte.md) – WOW-Effekt.
+- [Übung: Deine erste Webseite](../uebungen/tag-1/aufgabe.md) – V2-Hauptweg mit Lücken und Lösung.
+- [Zusatzübung: Raumkarte](uebung-raumkarte.md) – ältere Variante, optional.
 - [Projekt: Dashboard](projekt-dashboard.md) – Schritt-für-Schritt.
 
 ## Definition of Done (Tag 1)
@@ -54,7 +56,7 @@ anzeigen.
 
 ## Weiter
 
-- [Übung: Raumkarte](uebung-raumkarte.md)
+- [Übung: Deine erste Webseite](../uebungen/tag-1/aufgabe.md)
 - [Projekt: Dashboard](projekt-dashboard.md)
 - [Checkpoint Tag 1](checkpoint.md)
 

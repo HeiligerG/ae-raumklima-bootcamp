@@ -26,7 +26,7 @@ Jede Aufgabe ist erst fertig, wenn **alle** Punkte zutreffen:
     - [x] Manuell mit verschiedenen Werten getestet
     - [x] Status-Farben ändern sich korrekt
     - [x] Ich habe meinen Code selbst geprüft
-    - [x] Live mit SuvaSense-Backend verifiziert (Snapshot aus localStorage sichtbar)
+    - [x] API-Aufruf und Datei-Fallback getrennt geprüft, Datenquelle benannt
     ```
 
 === "Nicht fertig :material-close:"
@@ -47,7 +47,7 @@ Jede Aufgabe ist erst fertig, wenn **alle** Punkte zutreffen:
 
 ## Täglicher Check
 
-Am Checkpoint (15:15) prüft ihr:
+Beim Tagesabschluss prüfst du passend zum jeweiligen Tagesziel:
 
 1. Welche Aufgaben sind laut DoD fertig?
 2. Welche sind in Arbeit?

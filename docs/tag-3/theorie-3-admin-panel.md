@@ -14,18 +14,18 @@ sehen will. Dafür gibt es ein Dropdown.
 
 ```
 [Sensor wählen ▼]
-  abc-123 (Büro 3.04)
-  xyz-789 (Konferenzraum)
-  zzz-000 (Server-Raum)
+  DEMO-001 (Demo / Datei)
+  abc-123
+  xyz-789
 ```
 
 ## HTML: das Dropdown
 
 ```html
 <select id="sensor-select">
-  <option value="abc-123">Büro 3.04</option>
-  <option value="xyz-789">Konferenzraum</option>
-  <option value="zzz-000">Server-Raum</option>
+  <option value="DEMO-001">DEMO-001 (Demo / Datei)</option>
+  <option value="abc-123">abc-123</option>
+  <option value="xyz-789">xyz-789</option>
 </select>
 ```
 
@@ -40,10 +40,8 @@ Daten **neu geladen** werden.
 ```javascript
 const select = document.getElementById('sensor-select');
 
-select.addEventListener('change', async () => {
-  const serial = select.value;
-  const items = await getBundles(serial);
-  renderBundles(items);
+select.addEventListener('change', () => {
+  loadAndRender(select.value);
 });
 ```
 
@@ -52,31 +50,58 @@ Schritt für Schritt:
 1. **`addEventListener('change', …)`** – reagiert auf eine neue
    Auswahl.
 2. **`select.value`** – die gewählte `value` (z. B. `"abc-123"`).
-3. **`getBundles(serial)`** – lädt die Daten (mit Fallback aus
-   Happen 2).
-4. **`renderBundles(items)`** – zeigt die Daten im DOM an.
+3. **`loadAndRender(serial)`** – die im [Hauptprojekt](integration.md)
+   gezeigte gemeinsame Ladefunktion sperrt die Auswahl, lädt mit
+   `getBundles` inklusive Fallback und ruft `showCurrent`,
+   `renderHistory`, `showStatus` auf.
+4. **`finally`** gibt die Auswahl auch bei Fehlern wieder frei.
+   Der Guard verhindert überlappende Aufrufe, auch beim Start.
 
 ## Liste der Sensoren dynamisch
 
 Oft kennen wir die Sensoren nicht im Voraus. Sie kommen von
-**einer anderen API** (`/sensors`):
+**einem anderen Endpunkt derselben API** (`${API_BASE}/sensors`):
 
 ```javascript
-async function fillSensorDropdown() {
-  const response = await fetch(`${API_BASE}/sensors`);
-  const sensors = await response.json();
+async function fillSensors() {
+  try {
+    const response = await fetch(`${API_BASE}/sensors`);
+    if (!response.ok) throw new Error('Sensors API ' + response.status);
+    const data = await response.json();
 
-  const select = document.getElementById('sensor-select');
-  select.replaceChildren();   // alte Optionen entfernen – kein innerHTML
+    const select = document.getElementById('sensor-select');
+    const selectedSerial = select.value;
+    const demoOption = select.querySelector('option[value="DEMO-001"]');
+    select.replaceChildren(demoOption); // Demo behalten – kein innerHTML
 
-  for (const sensor of sensors) {
-    const option = document.createElement('option');
-    option.value = sensor.serial;
-    option.textContent = sensor.room;
-    select.appendChild(option);
+    for (const sensor of data.items) {
+      if (sensor.serial_number === 'DEMO-001') continue;
+      const option = document.createElement('option');
+      option.value = sensor.serial_number;
+      option.textContent = sensor.serial_number;
+      select.appendChild(option);
+    }
+    select.value = selectedSerial;
+  } catch (error) {
+    console.warn('Sensor-Liste nicht ladbar:', error);
   }
 }
 ```
+
+Die API liefert ein Objekt mit `items`, darin Sensoren mit
+`serial_number` (kein zugesichertes Raumfeld). Die bekannte
+Demo-Option bleibt beim Start ausgewählt, passend zum initialen
+Messwertaufruf. `selectedSerial` erhält bei verspäteter Listenantwort
+die inzwischen aktuelle Auswahl.
+Der Messwertaufruf startet im [Hauptprojekt](integration.md) separat,
+unabhängig vom Erfolg von `fillSensors`. Dort setzt auch der
+Datei-Fallback die Auswahl auf den Demo-/Dateieintrag zurück.
+
+Falls der Trainer statt `DEMO-001` eine andere Demo-Seriennummer
+vorgibt, alle Stellen zusammen anpassen: Wert und Text der
+HTML-Option, `querySelector` und Demo-Überspringen in `fillSensors`,
+Fallback-Zuweisung in `getBundles`, Startaufruf und Konsolentests.
+Die lokale Datei enthält die Daten dieses Demos, nicht eines anderen Sensors.
 
 **Wichtig**: Wir benutzen **`replaceChildren()`** zum Leeren, nicht
 `innerHTML = ''`. Für die einzelnen Optionen setzen wir `value` und

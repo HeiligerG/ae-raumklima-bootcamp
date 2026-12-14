@@ -18,9 +18,9 @@ Du arbeitest im **Hauptprojekt** `app/`. Alles ist freiwillig.
 
 - Stand von Projekt Tag 3 läuft (Cards, Dropdown, Verlauf,
   Fallback).
-- Du hast das **`backup-video`-Skript** verstanden
-  (siehe [Trainer-Briefing: Demo](https://github.com/HeiligerG/ae-trainer-briefing)).
-- Du weisst, **welche** Demo-Slots du an Tag 4 besuchen willst.
+- Falls du ein Backup-Video aufnehmen möchtest: Hinweise im
+  [Trainer-Briefing: Demo](https://github.com/HeiligerG/ae-trainer-briefing).
+- Du wählst selbst, ob und welche freiwilligen Slots du besuchen willst.
 
 ## Was sind die optionalen Features?
 
@@ -40,7 +40,7 @@ anschliessend baust du selbst ein.
 ## Schritte (alle freiwillig, in beliebiger Reihenfolge)
 
 1. [Bug-Fix-Routine](#schritt-1-bug-fix-routine)
-2. [Polish: Layout aufräumen](#schritt-2-polish-layout-aufräumen)
+2. [Polish: Layout aufräumen](#schritt-2-polish-layout-aufraumen)
 3. [Optional: Dark Mode](#schritt-3-optional-dark-mode)
 4. [Optional: Auto-Refresh](#schritt-4-optional-auto-refresh)
 5. [Optional: Chart.js](#schritt-5-optional-chartjs)
@@ -61,7 +61,10 @@ kleine Probleme.
 - Browser-Konsole (F12) prüfen: sind Fehler rot?
 - DevTools → Tab **Network**: gibt es 4xx/5xx-Responses?
 - Edge-Cases probieren: Sensor wechseln, Browser refresh,
-  Offline-Modus togglen.
+  nur API-Anfragen blockieren oder temporär falsche API-Basisadresse
+  setzen; lokalen Live Server und `data.json` erreichbar lassen.
+  Nach Live-Lauf und frisch ohne Sensorliste prüfen, danach
+  Blockierung entfernen bzw. Originaladresse wiederherstellen.
 - Verschiedene Sensor-Werte ansehen: was passiert bei 17 °C
   und bei 30 °C?
 
@@ -179,33 +182,41 @@ scheme: dark"). Die App wird dunkel.
 
 ### Datei
 
-In `script.js`:
+In `script.js` die Timer-Variable oben und die Funktion bei den
+anderen Funktionen ergänzen. Sie benutzt die gesperrte gemeinsame
+Ladefunktion `loadAndRender` aus Tag 3:
 
 ```javascript
 let refreshTimer = null;
 
-function startAutoRefresh(serial, intervalMs = 30000) {
+function startAutoRefresh(intervalMs = 30000) {
   return setInterval(() => {
-    getBundles(serial).then(items => {
-      showCurrent(items);
-      renderHistory(items);
-      showStatus(items);
-    });
+    loadAndRender(select.value);
   }, intervalMs);
 }
-
-select.addEventListener('change', () => {
-  const serial = select.value;
-  if (!serial) return;
-  if (refreshTimer) clearInterval(refreshTimer);
-  getBundles(serial).then(items => {
-    showCurrent(items);
-    renderHistory(items);
-    showStatus(items);
-    refreshTimer = startAutoRefresh(serial);
-  });
-});
 ```
+
+**Ersetze** den bisherigen `change`-Handler aus Tag 3 durch
+diesen, nicht zusätzlich registrieren. Die bestehenden Startaufrufe
+`fillSensors();` und `loadAndRender('DEMO-001');` bleiben einmal erhalten.
+
+```javascript
+select.addEventListener('change', async () => {
+  if (!select.value || select.disabled) return;
+  if (refreshTimer) clearInterval(refreshTimer);
+  await loadAndRender(select.value);
+  refreshTimer = startAutoRefresh();
+});
+
+refreshTimer = startAutoRefresh();
+```
+
+Den letzten Aufruf einmal **nach** den Tag-3-Startaufrufen setzen.
+Der Timer liest die aktuelle Auswahl statt eine alte Seriennummer
+festzuhalten. Während eines API-/Dateiabrufs überspringt der Guard
+in `loadAndRender` weitere Ticks. Dessen `finally` gibt die Auswahl
+auch nach Fehlern frei. Ein Datei-Fallback kann die Auswahl auf den
+Demo-/Dateieintrag zurückstellen; der nächste Tick nutzt diesen Wert.
 
 ### Probier es aus
 
@@ -242,14 +253,17 @@ In `index.html`, ersetze die `id="history-card"` durch:
 </section>
 ```
 
-In `script.js`:
+In `script.js`, vor dem Startaufruf:
 
 ```javascript
-function renderHistoryChart(items) {
-  const labels = items.map(item => item.timestamp);
-  const data = items.map(item => item.temperature);
+let historyChart = null;
 
-  new Chart(document.getElementById('history-chart'), {
+function renderHistoryChart(items) {
+  const labels = items.map(item => item.recorded_at);
+  const data = items.map(item => item.readings.bme680.temp_c);
+
+  if (historyChart) historyChart.destroy();
+  historyChart = new Chart(document.getElementById('history-chart'), {
     type: 'line',
     data: {
       labels: labels,
@@ -263,6 +277,18 @@ function renderHistoryChart(items) {
   });
 }
 ```
+
+In der vorhandenen Funktion `loadAndRender` **nach**
+`renderHistory(items);` den Aufruf ergänzen (nur wenn du Chart.js nutzt):
+
+```javascript
+renderHistoryChart(items);
+```
+
+So wird das Diagramm beim Start und nach jedem Laden aktualisiert,
+auch mit optionalem Auto-Refresh. Vorherige Chart-Instanz zerstören,
+damit derselbe Canvas erneut benutzt werden kann. Die Lade-Sperre
+und das `finally` aus Tag 3 bleiben unverändert.
 
 ### Probier es aus
 
@@ -329,25 +355,26 @@ Demo-Routine.
     - Begrüssung (1 min).
     - Live-Vorführung (3 min).
     - Eine Frage, die du beantworten kannst.
-4. Sicherstellen, dass die App **auch im Offline-Modus**
-   funktioniert (WLAN trennen → App bleibt mit Daten aus
-   `data.json`).
+4. Datei-Fallback bei gezielt blockierter API prüfen: nach
+   Live-Lauf und frisch ohne Sensorliste. Lokaler Live Server
+   und `data.json` bleiben erreichbar; danach Blockierung
+   entfernen bzw. Originaladresse wiederherstellen.
 
 ### Was du im Trainer-Briefing findest
 
 Für die Demo-Moderation:
 
-- [Demo-Moderations-Skript Tag 5](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/praesentationen/tag-5-demo.md)
-- [Trainer-Live-Moderation Tag 5](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/trainer-live-coding/tag-5-demo.md)
+- [Demo-Moderations-Skript Tag 5](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/praesentationen/tag-5-demo.md)
+- [Trainer-Live-Moderation Tag 5](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/trainer-live-coding/tag-5-demo.md)
 
 ---
 
 ## Definition of Done
 
 - [ ] Keine roten Fehler in der Konsole.
-- [ ] Mindestens **ein** Polish-Schritt umgesetzt.
-- [ ] Backup-Video existiert (für Tag 5).
-- [ ] App läuft auch im Offline-Modus.
+- [ ] Gewählte Polish-Schritte geprüft (kein zusätzlicher Pflichtschritt).
+- [ ] Falls gewählt: Backup-Video existiert (für Tag 5).
+- [ ] Datei-Fallback bei gezieltem API-Ausfall geprüft.
 - [ ] Code committed und gepusht.
 
 ## Wie weiter?
@@ -358,5 +385,5 @@ vor allen.
 ## Wo gibt's Hilfe?
 
 - Trainer (1:1).
-- [Trainer-Briefing, Tag-4-Slots](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/praesentationen/tag-4-kurz/).
-- [Trainer-Briefing, Tag-5-Demo-Moderation](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/praesentationen/tag-5-demo.md).
+- [Trainer-Briefing, Tag-4-Slots](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/praesentationen/tag-4-kurz/).
+- [Trainer-Briefing, Tag-5-Demo-Moderation](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/praesentationen/tag-5-demo.md).

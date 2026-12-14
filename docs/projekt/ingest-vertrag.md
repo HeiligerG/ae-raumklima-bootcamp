@@ -2,7 +2,10 @@
 
 Dieses Dokument beschreibt die Schnittstelle, über die das ESP/Arduino
 seine Messwerte an das **SuvaSense-Backend** sendet. Es gehört in den
-Verantwortungsbereich der **Plattformentwickler** (Firmware-Team).
+Verantwortungsbereich der **Plattformentwickler**. Sie konfigurieren
+die vorbereitete Firmware; eine Firmware-Neuentwicklung gehört nicht
+zum Pflichtumfang. Aufbau und Betrieb stehen im aktiven
+[PE-Kursstand](https://github.com/HeiligerG/pe-raumklima-bootcamp/blob/master/docs/projekt/mqtt-vertrag.md).
 
 Das Backend akzeptiert ausschliesslich **MQTT** als Ingest-Transport.
 Es gibt **keinen HTTP-Endpoint** zum Einliefern von Messwerten – alle
@@ -13,7 +16,7 @@ Sensor-Daten laufen über den MQTT-Broker.
 ```
 ┌──────────┐     suva/SN12345/data     ┌──────────┐     subscribe     ┌──────────┐
 │ ESP32    │ ─────────────────────────▶│ Mosquitto│ ──────────────────▶│ Backend  │
-│ (Firmware)│      JSON, QoS 1         │ (Broker) │    suva/+/data    │ (Go)     │
+│ (Firmware)│      JSON                │ (Broker) │    suva/+/data    │ (Go)     │
 └──────────┘                          └──────────┘                   └────┬─────┘
                                                                           │ INSERT
                                                                           ▼
@@ -32,7 +35,7 @@ Sensor-Daten laufen über den MQTT-Broker.
 | Standard-URL (TCP) | `tcp://<laptop-ip>:1883` |
 | Optional (WebSocket) | `ws://<laptop-ip>:9001` |
 | Authentifizierung | Im Bootcamp anonym (`allow_anonymous true`) |
-| Persistenz | Eingeschaltet (Broker speichert letzte Werte) |
+| Persistenz | Je Plattform konfiguriert; kein pauschales Nachtransportversprechen |
 
 Die URL wird den Plattformentwicklern vom Trainerteam mitgeteilt.
 
@@ -58,8 +61,11 @@ suva/DEMO-001/data
 
 ## QoS
 
-Das Backend abonniert mit **QoS 1**. Euer ESP sollte ebenfalls mit
-QoS 1 publishen, damit bei Netzwerkaussetzern nichts verloren geht.
+Das Backend abonniert mit **QoS 1**. Daraus folgt nicht, dass die
+vorbereitete Firmware mit QoS 1 publiziert oder Messungen bei
+Ausfällen puffert und später nachliefert. Ihr PubSubClient-Publish
+nutzt QoS 0. Broker-Persistenz und Subscriber-QoS machen daraus
+keinen verlustfreien Ende-zu-Ende-Datenweg.
 
 ## Payload
 
@@ -113,7 +119,10 @@ Das reicht, damit die Lernenden-App etwas anzeigen kann.
 
 Werte müssen vom Datentyp her stimmen (`temp` ist `number`, `rssi` ist
 `number` oder null). Das Backend speichert den ganzen Sub-Tree unter
-`raw` (JSONB) – wenn ein Wert fehlt, bleibt das DB-Feld `NULL`.
+`raw` (JSONB). Bei vorhandenem Sensortyp können fehlende numerische
+Felder beim Decodieren in Go den Nullwert `0` erhalten; sie sind
+nicht garantiert SQL-`NULL`. Fehlender Sensortyp und fehlendes
+Feld innerhalb eines vorhandenen Typs sind unterschiedliche Fälle.
 
 ## Empfohlene Publish-Frequenz
 
@@ -124,13 +133,19 @@ Postgres. Langsamer als 30 s riskiert den `offline`-Status in der API.
 
 ## Beispiel: ESP32 mit Arduino + PubSubClient
 
+Isoliertes Verständnisbeispiel, **keine Pflicht zum Nachbauen**
+oder Ersetzen der vorbereiteten Firmware. Es zeigt weder vollständige
+Wiederverbindung noch Messwertpufferung; für die Konfiguration
+gilt der aktive PE-Kursstand. Keine echten Zugangsdaten eintragen
+oder veröffentlichen.
+
 ```cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
 
 const char* WIFI_SSID     = "bootcamp-wlan";
-const char* WIFI_PASSWORD = "geheim";
+const char* WIFI_PASSWORD = "<lokal-konfigurieren>";
 const char* BROKER        = "192.168.1.42";   // Trainer-Laptop
 const int   BROKER_PORT   = 1883;
 const char* SERIAL        = "SN12345";         // vom Trainer vergeben
@@ -197,8 +212,9 @@ Wenn das ESP Daten sendet, aber nichts im Backend ankommt:
 4. **Sind Readings in Postgres?** pgAdmin auf `http://localhost:5050`, Tabelle `readings`.
 5. **Topic-Format korrekt?** Letztes Segment muss `data` sein, mittleres Segment darf nicht leer sein.
 
-Wenn nichts hilft: Die App läuft auch ohne Live-Daten – sie zeigt den
-zuletzt gesehenen Snapshot aus `localStorage`.
+Wenn nichts hilft: AE nutzt bei API-Fehlern `data.json`, solange
+lokaler Live Server und Datei erreichbar bleiben. Erfolgreich
+gelieferte alte Messwerte sind kein API-Ausfall; kein Pflichtsnapshot.
 
 ## Zielbroker: wie findet das ESP den Broker?
 
@@ -208,4 +224,4 @@ zuletzt gesehenen Snapshot aus `localStorage`.
 | Docker auf demselben Laptop | `tcp://localhost:1883` (ESP sieht aber den Docker-Host, also `<laptop-ip>:1883`) |
 | Zentraler Schulungs-Server | `tcp://<server-ip>:1883` |
 
-Bei WLAN-Problemen siehe [Risiken & Fallbacks](../trainer/risiken-und-fallbacks.md).
+Bei WLAN-Problemen siehe [Risiken & Fallbacks](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/risiken-und-fallbacks.md).

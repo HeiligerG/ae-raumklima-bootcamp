@@ -2,14 +2,14 @@
 
 ## Das Bootcamp-Modell
 
-Jeder Tag folgt einem klaren Rhythmus:
+Tag 1–3 folgen dem bestehenden V2-Rhythmus; die Tagesseiten
+geben die jeweiligen Inhalte und Zeitrahmen vor:
 
 ```mermaid
 graph TD
-    D[08:00 Daily] --> T[08:15 Theorie]
-    T --> U[09:00 Übung]
-    U --> P[10:15 Projekt]
-    P --> C[15:15 Checkpoint]
+    T[Theorie-Happen mit Live-Coding] --> U[Eigenständige Übung]
+    U --> P[Hauptprojekt]
+    P --> C[Trainer-Abschluss-Live-Coding]
 ```
 
 ## :material-account: Du arbeitest allein
@@ -19,48 +19,49 @@ graph TD
     eigenes Fork des Codebase-Repos. Es gibt keine Teams, keine
     Pair-Programming-Sessions im Lernmaterial.
 
-    **Was sich nicht ändert:** Die **Joint-Sessions mit dem PE-Team**
-    (Tag 2/3/4) sind **terminliche Veranstaltungen** zwischen den
-    Bootcamps, kein Team-Work. Dort kommen alle Lernenden
-    zusammen, um die Schnittstelle zu klären und zu integrieren.
+    **Schnittstellen mit PE/EDB:** Die Trainer stimmen die nötigen
+    Übergaben im bestehenden Kursrahmen ab. Technische Referenzen
+    begründen keine zusätzlichen gemeinsamen Pflichttermine.
 
 ## Tagesablauf
 
-### :material-weather-sunny: Daily (08:00–08:15)
+### :material-weather-sunny: Kurzer Selbstcheck (bei Bedarf)
 
-Kurzes Stand-up (alle Lernenden gemeinsam):
+Fragen zur Orientierung, kein zusätzlicher Pflichtblock:
 
 - Was habe ich gestern geschafft?
 - Was nehme ich mir heute vor?
 - Wo brauche ich Hilfe?
 
-### :material-book-open-outline: Theorie (08:15–09:00)
+### :material-book-open-outline: Theorie-Happen mit Live-Coding
 
 Der Trainer gibt einen Input zum heutigen Thema. Du lernst
-**Konzepte**, kein Code zum Abschreiben. Das Abschreiben kommt
-in der Übung.
+**Konzepte** und siehst dazwischen kurze Live-Coding-Snippets.
+Danach vertiefst du das Wissen in der eigenständigen Übung.
 
-### :material-pencil-outline: Übung (09:00–10:00)
+### :material-pencil-outline: Übung
 
 Eine geführte Schritt-für-Schritt-Aufgabe. Du probierst das
 neue Wissen direkt aus, indem du Beispiel-Code **abtippst** und
 verstehst, was passiert. **Du arbeitest allein**, fragst bei
 Bedarf den Trainer.
 
-### :material-hammer-wrench: Projekt (10:15–15:00)
+### :material-hammer-wrench: Projekt
 
 Arbeit an deiner eigenen Web-App. Du setzt um, was im
-[Backlog](../projekt/backlog.md) steht. Mittagspause ca.
-12:00–13:00.
+[Backlog](../projekt/backlog.md) zum jeweiligen Tagesziel steht.
 
-### :material-clipboard-check-outline: Checkpoint (15:15–16:00)
+### :material-clipboard-check-outline: Trainer-Live-Coding und Selbstcheck
 
-Tagesabschluss (alleine, dann gemeinsam):
+Der Trainer zeigt den Tagesstand. Mit dem Checkpoint prüfst du:
 
 - Was habe ich heute gelernt?
 - Was habe ich gebaut?
 - Was ist noch offen?
 - Funktioniert mein Dashboard?
+
+Tag 4 bleibt freies Arbeiten mit freiwilligen Angeboten. Tag 5
+ist für Demo und Abschluss reserviert, ohne neuen Stoff.
 
 ## :material-help-circle: Hilfe-Hierarchie
 

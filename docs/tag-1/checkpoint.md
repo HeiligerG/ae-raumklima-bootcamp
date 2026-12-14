@@ -9,7 +9,7 @@ Sei ehrlich zu dir selbst – es geht nicht um Perfektion.
 
 - [ ] Ich weiss, was HTML, CSS und JavaScript sind
 - [ ] Ich kann eine HTML-Seite mit Grundstruktur erstellen
-- [ ] Ich kann CSS-Klassen für verschiedene Status-Zustände schreiben
+- [ ] Ich kann Karten mit CSS-Klassen und Flexbox gestalten
 - [ ] Ich kann den Live Server in VS Code starten
 - [ ] Ich weiss, wie ich einen Commit mache
 - [ ] Ich weiss: KI ist verboten, W3Schools ist meine Quelle
@@ -18,9 +18,9 @@ Sei ehrlich zu dir selbst – es geht nicht um Perfektion.
 
 - [ ] Eine `index.html` mit Dashboard-Layout
 - [ ] Eine `style.css` mit Farben und Layout
-- [ ] Die Seite zeigt Raumname, Temperatur und Luftfeuchtigkeit
-- [ ] Der Status-Bereich ist sichtbar
-- [ ] Der Verlaufsbereich ist vorbereitet
+- [ ] Die Seite zeigt Temperatur und Luftfeuchtigkeit nach den JS-Konsolenaufrufen
+- [ ] `updateTemp`, `updateHum` und `addHistory` funktionieren
+- [ ] Der Verlauf zeigt zwei Beispieleinträge nach Reload
 
 ## Technische Checks
 
@@ -67,5 +67,5 @@ Schreib hier auf, was noch nicht fertig ist:
     Bis dann – gleicher Raum, gleiche Zeit :material-clock-outline: 08:00.
 
 !!! tip "Morgen"
-    - [Tag 2 Theorie: JSON / API / Fetch](../tag-2/theorie-json-api-fetch.md)
+    - [Tag 2 Theorie: JSON / API / Fetch](../tag-2/index.md)
     - [Quellen und KI-Verbot](../projekt/quellen.md) – falls du nochmal W3Schools-Links brauchst

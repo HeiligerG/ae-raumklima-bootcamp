@@ -17,52 +17,54 @@ Sie besteht aus drei Docker-Services plus Postgres:
 | postgres   | 5432        | Persistenz (Tabellen `sensors`, `readings`) |
 | pgadmin    | 5050        | Web-UI für die Postgres-DB |
 
-Der Stack läuft beim **Trainer** (Laptop oder Schulungs-Server), nicht
-auf deinem Laptop. Du brauchst nur die URL und eine Seriennummer.
+PE baut die **Lernplattform**. Vor dem AE-Live-Schritt wählen die
+Trainer diese oder eine getrennte Trainer-Referenz als Ziel. Du
+brauchst die benannte Umgebung, API-Adresse und Seriennummer;
+du baust als AE weder Backend noch Firmware um.
 
-## Wie der Stack gestartet wird (nur Trainer)
+## Wo Aufbau und Betrieb dokumentiert sind
 
-```bash
-cd SuvaSense
-cp Backend/.env.example Backend/.env
-docker compose up -d --build
-```
+Nutze den aktiven PE-Kursstand, insbesondere
+[Docker-Stack Tag 3](https://github.com/HeiligerG/pe-raumklima-bootcamp/blob/master/docs/tag-3/hands-on-docker-stack.md).
+Diese Seite erweitert ihn nicht um eine zweite Betriebsanleitung.
 
-Prüfen:
+Für die benannte Plattform prüfen die Verantwortlichen beispielsweise:
 
 ```bash
 curl http://localhost:8080/health           # → {"status":"ok"}
-docker compose ps                          # 4 Services healthy
+docker compose ps                          # Status je Dienst prüfen, nicht alle haben Healthchecks
 ```
 
 ## Datenmodell in einem Satz
 
-Pro MQTT-Message des Sensors legt das Backend **einen Push-Bundle** in
-der DB ab: ein Eintrag pro Sensortyp (`bme680`, `veml7700`, `mpu6050`,
-`system`), gruppiert unter dem gemeinsamen `recorded_at`-Zeitstempel.
+Pro MQTT-Message legt das Backend **eine Reading-Zeile pro vorhandenem
+Sensortyp** (`bme680`, `veml7700`, `mpu6050`, `system`) in der DB ab.
+Die API gruppiert diese Zeilen zu Push-Bundles mit gemeinsamem
+`recorded_at`-Zeitstempel. Ein Bundle ist keine einzelne DB-Zeile.
 
 ## Wie eine Demo-Message reinkommt
 
-Falls kein echtes ESP32 verfügbar ist, kann jeder mit `mosquitto_pub`
-eine Message simulieren:
+Falls kein echtes ESP32 verfügbar ist, können die Plattformverantwortlichen
+eine Message simulieren. Dafür eine **eigene Test-Seriennummer**
+verwenden, nicht die Werte eines aktiven Geräts überschreiben:
 
 ```bash
 docker compose exec mosquitto mosquitto_pub \
-  -t suva/SN12345/data \
+  -t suva/AE-TEST-001/data \
   -m '{"bme680":{"temp":23.4,"hum":51,"press":1013.2,"gas":145.6}}'
 ```
 
 Anschliessend im Backend-Log sichtbar:
 
 ```
-ingest ok serial=SN12345 topic=suva/SN12345/data
+ingest ok serial=AE-TEST-001 topic=suva/AE-TEST-001/data
 ```
 
 In der API sichtbar:
 
 ```bash
 curl http://localhost:8080/api/v1/sensors
-# {"page":1,"page_size":50,"items":[{"serial_number":"SN12345","status":"online",...}]}
+# {"page":1,"page_size":50,"items":[{"serial_number":"AE-TEST-001","status":"online",...}]}
 ```
 
 ## Wie Lernende die Daten sehen
@@ -80,14 +82,13 @@ await fetch(`${API_BASE}/sensors/SN12345/readings?page=1&page_size=10`);
 
 ## Was ist mit `mock-api` im Codebase-Repo?
 
-Die `mock-api/` im Codebase-Repo bleibt für pädagogische Zwecke im
-Repo (zum Beispiel als Node/Express-Beispiel), ist aber **nicht** die
-Bootcamp-Wahrheit. Das SuvaSense-Backend ist die einzige Quelle, mit
-der die Lernenden-App spricht.
+Im aktuellen Codebase-Repo gibt es **kein `mock-api/`**. Du brauchst
+keinen zusätzlichen Server. Der Pflichtpfad nutzt die ausgewählte
+SuvaSense-API und bei API-Fehlern die selbst angelegte `data.json`.
 
 ## Verweise
 
 - [API-Vertrag](api-vertrag.md) – vollständige Endpoint-Liste und JSON-Schemas
 - [Ingest-Vertrag](ingest-vertrag.md) – MQTT-Topic-Format und Payload
 - [Architektur](architektur.md) – Schichten und Rollen
-- Trainer-only: [Demo-Sensor-Setup](../trainer/demo-sensor.md)
+- Trainer-only: [Demo-Sensor-Setup](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/demo-sensor.md)

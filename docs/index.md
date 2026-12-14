@@ -10,14 +10,14 @@ Willkommen zum IT-Bootcamp! In dieser Woche baust du deine erste eigene Web-App.
 
 ## Was wird gebaut?
 
-Ein **Raumklima-Monitor** für Lernräume. Die App zeigt Temperatur, Luftfeuchtigkeit, Raumname und Status auf einen Blick.
+Ein **Raumklima-Monitor** für Lernräume. Die App zeigt Temperatur, Luftfeuchtigkeit, Sensor-Auswahl und Temperaturstatus auf einen Blick.
 
 <div class="grid cards" markdown>
 
 - :material-thermometer: **Temperatur** – aktuelle Gradzahlen im Raum
 - :material-water-percent: **Luftfeuchtigkeit** – aktuelle Prozentwerte
-- :material-home: **Raumname** – welcher Raum wird überwacht?
-- :material-check-circle: **Status** – ist die Luft gut, kritisch oder schlecht?
+- :material-home: **Sensor-Auswahl** – welche Seriennummer wird angezeigt?
+- :material-check-circle: **Temperaturstatus** – gut, kritisch oder schlecht nach dem Bootcampmodell R1
 - :material-history: **Verlauf** – wie hat sich das Klima verändert?
 
 </div>

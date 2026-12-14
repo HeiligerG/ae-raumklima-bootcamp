@@ -40,7 +40,7 @@ Du kennst die Bausteine für die API-Anbindung, die Tag 3 kommt.
 
 ## Was baust du heute?
 
-- [Übung: Daten laden](../../docs/uebungen/tag-2/aufgabe.md) – WOW-Effekt.
+- [Übung: Daten laden](../uebungen/tag-2/aufgabe.md) – WOW-Effekt.
 - [Projekt: Statuslogik + Verlauf](projekt-statuslogik-verlauf.md) – Schritt-für-Schritt.
 
 ## Definition of Done

@@ -4,6 +4,9 @@
 
 ## Lernziel
 
+Der dargestellte Status ist der **Temperaturstatus R1**, keine
+Bewertung der Gesamtluftqualität und kein Feuchtestatus.
+
 Du kannst das **Layout** der App so aufbauen, dass alle
 Bestandteile (Temperatur, Luftfeuchtigkeit, Status, Verlauf)
 sinnvoll angeordnet sind.

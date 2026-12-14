@@ -77,19 +77,28 @@ Ein einfaches Balkendiagramm mit reinem CSS/HTML (aus den `temp_c`-Werten):
 
 ### :material-refresh: Auto-Refresh
 
-Daten automatisch alle 30 Sekunden neu laden:
+Daten automatisch alle 30 Sekunden neu laden. Nutze die
+gemeinsame Ladefunktion aus Tag 3, damit Auswahl und Daten auch
+bei langsamen Antworten und Datei-Fallback zusammenpassen:
 
 ```javascript
 setInterval(() => {
-  loadDashboard();
+  loadAndRender(select.value);
 }, 30000); // 30000 ms = 30 Sekunden
 ```
 
+Nur einen Timer installieren. Den vollständigen Anschluss mit
+Ersetzen des bisherigen Handlers und Stoppen/Neustarten zeigt
+[Projekt Tag 4](projekt-tag-4.md#schritt-4-optional-auto-refresh).
+
 ### :material-content-save: Snapshot-Persistenz
 
-Beim ersten API-Erfolg wird der Snapshot automatisch gespeichert (das
-passiert bereits in `getBundles()` aus dem Tag-3-Leitfaden). Wer mehr
-will, kann zusätzlich einen "Manuell speichern"-Button anbieten:
+Der Pflichtstand speichert **keinen** Snapshot: `getBundles()`
+nutzt API → `data.json`. Das folgende isolierte Bonusbeispiel
+zeigt nur manuelles Speichern/Laden und setzt eigene Variablen
+`currentBundles` und `currentSerial` voraus. Es ist kein direkt
+einzufügender Ersatz des Tag-3-Pflichtpfads und keine neue Aufgabe.
+Wer es bewusst erweitert, kann einen "Manuell speichern"-Button anbieten:
 
 ```javascript
 function saveSnapshot() {

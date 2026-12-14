@@ -13,7 +13,7 @@ Server (oder aus einer Datei) laden.
 **URL** auf und liefert die **Antwort**.
 
 ```javascript
-const response = await fetch('http://localhost:3000/sensors');
+const response = await fetch('http://<host>:8080/api/v1/sensors');
 ```
 
 Die Antwort ist erst ein **Response-Objekt** – noch keine Daten.
@@ -36,7 +36,7 @@ aus:
 
 ```javascript
 async function getData() {
-  const response = await fetch('http://localhost:3000/sensors');
+  const response = await fetch('http://<host>:8080/api/v1/sensors');
   const data = await response.json();
   return data;
 }
@@ -49,7 +49,7 @@ Der Server kann einen **Fehler-Code** schicken (z. B. 404 oder
 Antwort mit `response.ok === false`. Deshalb prüfen wir:
 
 ```javascript
-const response = await fetch('http://localhost:3000/sensors');
+const response = await fetch('http://<host>:8080/api/v1/sensors');
 if (!response.ok) {
   throw new Error('Server Fehler: ' + response.status);
 }
@@ -60,7 +60,7 @@ if (!response.ok) {
 ```javascript
 async function getBundles(serial) {
   try {
-    const url = 'http://localhost:3000/sensors/' + serial + '/readings';
+    const url = 'http://<host>:8080/api/v1/sensors/' + serial + '/readings';
     const response = await fetch(url);
     if (!response.ok) throw new Error('API ' + response.status);
     const data = await response.json();
@@ -74,5 +74,12 @@ async function getBundles(serial) {
 
 ## Probier es aus
 
-Im Browser (F12 → Console) – aber nur falls du einen Server lokal
-laufen hast. Sonst wartet das auf Tag 3.
+Ersetze `<host>` durch Hostname/IP der Plattform vom Trainer.
+Die Beispiele oben verwenden vollständige Endpunkt-URLs;
+`API_BASE` wäre nur `http://<host>:8080/api/v1`.
+`localhost` bezeichnet deinen eigenen Laptop, nicht den entfernten Server.
+
+Im Browser (F12 → Console) – aber nur falls die API bereits
+erreichbar ist. Sonst wartet das auf Tag 3. Dieses isolierte
+Fetch-Beispiel gibt bei Fehlern eine leere Liste zurück; den
+Datei-Fallback zeigt das Hauptprojekt separat.

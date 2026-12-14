@@ -69,7 +69,7 @@ Wir rufen die Funktion für jeden Messwert in der Schleife auf:
 ```javascript
 async function fillHistory(items) {
   for (const item of items) {
-    addHistoryEntry(item.temperature, item.timestamp);
+    addHistoryEntry(item.readings.bme680.temp_c, item.recorded_at);
   }
 }
 ```

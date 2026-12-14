@@ -20,7 +20,7 @@ Der Name ist nur historisch so.
 Eine **Variable** ist ein **Namen** für einen Wert.
 
 ```javascript
-const apiBase = 'http://localhost:3000';
+const apiBase = 'http://<host>:8080/api/v1';
 let lastValue = 23.4;
 ```
 

@@ -1,6 +1,6 @@
 # Architektur
 
-Das Bootcamp-Projekt besteht aus vier klar getrennten Schichten, die unabhängig voneinander gebaut und gewartet werden. Verbindendes Element ist die **SuvaSense-Plattform** im gleichnamigen Repo.
+Das Bootcamp-Projekt besteht aus vier klar getrennten Schichten, die unabhängig voneinander gebaut und gewartet werden. PE baut seine **Lernplattform**; SuvaSense liefert den unveränderten Backend-/Firmwarestand. Vor U3 wählen die Trainer ausdrücklich die PE-Lernplattform oder eine getrennte Referenzplattform als Ziel der AE-App. Die Nachweise bleiben nach Umgebung getrennt.
 
 ## 4 Schichten aus AE-Sicht
 
@@ -10,11 +10,11 @@ flowchart TB
         ESP[ESP32 DevKitC<br/>+ BME680, MPU6050, VEML7700]
     end
 
-    subgraph S2[Schicht 2: MQTT-Broker<br/>Trainerteam]
+    subgraph S2[Schicht 2: MQTT-Broker<br/>PE / gewählte Plattform]
         BR[Mosquitto<br/>tcp://0.0.0.0:1883]
     end
 
-    subgraph S3[Schicht 3: Backend + DB<br/>Trainerteam]
+    subgraph S3[Schicht 3: Backend + DB<br/>PE / gewählte Plattform]
         BE[Go-Service<br/>HTTP :8080]
         DB[(PostgreSQL)]
         BE -.persistiert.-> DB
@@ -45,7 +45,7 @@ sequenceDiagram
     participant APP as Deine Web-App
 
     loop Alle 10 Sekunden
-        ESP->>BR: PUBLISH suva/SN12345/data (JSON, QoS 1)
+        ESP->>BR: PUBLISH suva/SN12345/data (JSON)
         BR->>BE: notify (Subscriber)
         BE->>BE: JSON parsen, Topic → serial_number
         BE->>DB: INSERT INTO readings ...
@@ -68,13 +68,18 @@ sequenceDiagram
 3. **Asynchron:** Sensor und App sind **entkoppelt**. Sensor
    pusht, wann er will; App pullt, wann sie will.
 
+Die DB speichert **eine Reading-Zeile pro vorhandenem Sensortyp**.
+Die API gruppiert diese Zeilen als Push-Bundles; sie speichert
+nicht einfach ein Bundle als eine DB-Zeile. Firmware-Publishes
+garantieren keinen verlustfreien Nachtransport bei Ausfällen.
+
 ## Verantwortlichkeiten
 
 | Schicht          | Wer                  | Liefert |
 |------------------|----------------------|---------|
-| Sensor (Firmware)| Plattformentwickler  | Funktionierende ESP32-Firmware, MQTT-Publish auf `suva/<serial>/data` |
-| Broker           | Trainerteam          | Stabiler Mosquitto (anonym, Port 1883), im Stack dockerisiert |
-| Backend          | Trainerteam          | Persistenz in Postgres + REST-API für die Lernenden-App |
+| Sensor (Firmware)| PE mit vorbereiteter Firmware | Konfiguration und nachgewiesener MQTT-Publish auf `suva/<serial>/data`, keine Firmware-Neuentwicklung |
+| Broker           | PE auf Lernplattform; Trainer auf getrennter Referenz | Mosquitto (Port 1883), Umgebung und Zuständigkeit benannt |
+| Backend          | PE auf Lernplattform; Trainer auf getrennter Referenz | Unverändertes Backend, Postgres und REST-API |
 | App              | Lernende             | Web-Frontend, das die REST-API konsumiert |
 
 ## Warum diese Trennung?
@@ -90,7 +95,7 @@ sequenceDiagram
 flowchart LR
     DOK[ae-raumklima-bootcamp<br/>== Diese Doku hier ==]
     CB[ae-raumklima-bootcamp-codebase<br/>== Dein Code hier ==]
-    SU[SuvaSense<br/>== Plattform vom Trainer ==]
+    SU[SuvaSense<br/>== unveränderter Plattformcode ==]
 
     DOK -.dokumentiert.-> CB
     DOK -.referenziert.-> SU
@@ -101,20 +106,15 @@ flowchart LR
 |------------------------------------------|------------------------------------------------|---------------------------------|
 | `ae-raumklima-bootcamp`                  | Dieser Lernleitfaden (MkDocs)                  | Trainer (Doku)                  |
 | `ae-raumklima-bootcamp-codebase`         | Lernenden-Code (`app/`)                        | Lernende                        |
-| `SuvaSense`                              | Backend, Broker, Firmware, Hardware            | Trainer (Plattform)             |
+| `SuvaSense`                              | Backend, Broker, vorbereitete Firmware         | PE integriert; Trainer betreut getrennte Referenz |
 
 ## SuvaSense-Stack
 
-Das Backend wird vom Trainerteam zentral betrieben (eigener Laptop oder
-Schulungs-Server). Vier Services starten mit einem einzigen Befehl:
-
-```bash
-cd SuvaSense
-cp Backend/.env.example Backend/.env
-docker compose up -d --build
-```
-
-Dann läuft:
+Den Aufbau der PE-Lernplattform beschreibt der aktive PE-Kursstand,
+insbesondere [Docker-Stack Tag 3](https://github.com/HeiligerG/pe-raumklima-bootcamp/blob/master/docs/tag-3/hands-on-docker-stack.md).
+Eine getrennte Trainer-Referenz ist ein Ersatz für die AE-Anbindung,
+kein Nachweis für die PE-Umgebung. Diese AE-Seite ist keine zweite
+Betriebsanleitung. Die vier Dienste erfüllen folgende Aufgaben:
 
 | Service     | Port (Host) | Zweck                                  |
 |-------------|-------------|----------------------------------------|
@@ -123,14 +123,17 @@ Dann läuft:
 | postgres    | 5432        | Persistenz (Sensoren + Messwerte)      |
 | pgadmin     | 5050        | Web-UI für die Postgres-DB (Inspektion)|
 
-Lernende bekommen nur die REST-URL und ggf. die Demo-Seriennummer.
-Den Stack startet und überwacht der Trainer.
+AE-Lernende bekommen API-Basisadresse, vollständigen Messwertendpunkt,
+Seriennummer, Datenquelle und Betriebsansprechperson. Betrieb und
+Abschalten stimmen die zuständigen Trainer nach der gemeinsamen Nutzung ab.
 
 ## Verbindung SuvaSense ↔ Lernenden-Workspace
 
 - **API-URL**: vom Trainer zu Tag 3 mitgeteilt (typisch `http://192.168.1.42:8080/api/v1`)
 - **Demo-Seriennummer**: vom Trainer zu Tag 3 mitgeteilt (typisch `SN12345` oder `DEMO-001`)
-- **Codebase-Repo `mock-api/`**: bleibt als pädagogisches Beispiel im Repo, ist aber **nicht** Bootcamp-Wahrheit. Das SuvaSense-Backend ist die einzige Quelle.
+- **Datei-Fallback**: `app/data.json` wird im Projekt selbst angelegt.
+  Ein `mock-api/` ist im aktuellen Codebase-Repo nicht vorhanden und
+  wird für den Lernweg nicht benötigt.
 
 ## Verwandte Seiten
 

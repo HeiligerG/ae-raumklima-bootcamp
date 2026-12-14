@@ -3,10 +3,9 @@
 Dokumentations-Website für das IT-Bootcamp «Raumklima-Monitor».
 Geführter Lernleitfaden für komplett neue Applikationsentwickler-Lernende.
 
-> **Stand**: aktuell wird **V2** entwickelt (Branch `bootcamp-v2`).
-> V1-Lauf 2026 war noch nicht V2. Die V2-Änderungen sind in
-> `bootcamp-v2`-Branch und werden nach **deiner Freigabe** (Phase 9
-> der V2-Tasks) auf `master` gemergt.
+> **Stand**: V2 ist nach `master` übernommen. Der aktive
+> Lernleitfaden liegt unter `docs/`; `v2-changes/` enthält die
+> historische Planung, keine konkurrierende Aufgabenliste.
 
 ## Was wird gebaut?
 

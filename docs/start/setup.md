@@ -94,6 +94,16 @@ ae-raumklima-bootcamp-codebase/
 └── README.md             ← Repo-Übersicht
 ```
 
+Die Produktdateien `index.html`, `style.css`, `script.js` und
+`data.json` legst du im jeweiligen Projektschritt selbst an.
+Lege auch `uebungen/tag-1/` bis `tag-3/` bei Bedarf selbst an;
+Git speichert keine leeren Ordner. Übungsdaten liegen getrennt
+von `app/` direkt neben ihrer Übungs-HTML.
+
+Lege vor dem Arbeiten einmal deinen Arbeitsbranch an, falls noch
+keiner besteht: `git switch -c my-dashboard`. Denselben Branch
+über die Woche nutzen, kein Branch pro Tag nötig.
+
 ### Schritt 4: Live Server starten
 
 1. Öffne den Ordner `app/` in VS Code
@@ -105,24 +115,25 @@ ae-raumklima-bootcamp-codebase/
 ### Schritt 5: Datenquelle (ab Tag 3)
 
 Deine App lädt ihre Daten vom **SuvaSense-Backend**, das vom
-Trainer zentral bereitgestellt wird. Die konkrete URL und die
+Trainer für die AE-Anbindung ausgewählt wird (PE-Lernplattform
+oder getrennte Referenz). Die konkrete URL und die
 Demo-Seriennummer bekommst du vom Trainer zu Tag 3.
 
-Wenn du offline testen willst, nutzt du die mitgelieferte
-`data.json` als Initial-Fallback (siehe
-[Snapshot-Strategie](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/main/app/snapshot-strategie.md)).
+Bei API-Fehlern nutzt du deine an Tag 2 selbst angelegte
+`data.json` als Datei-Fallback. Live Server und Datei müssen
+erreichbar bleiben, kein vollständiger Offlinebetrieb versprochen.
+Siehe [Fallback-Strategie](../projekt/fallback-strategie.md).
 
 ### Schritt 6: Wenn du fertig bist
 
 ```bash
-git switch -c tag-1-dashboard
 git add .
-git commit -m "Mein Dashboard Tag 1 fertig"
-git push -u origin tag-1-dashboard
+git commit -m "Add day 1 dashboard"
+git push -u origin my-dashboard
 ```
 
 Du arbeitest **alleine**, aber nicht direkt auf `main`. Nutze fuer
-deine Aufgaben immer einen eigenen Branch.
+dein Projekt einen eigenen Arbeitsbranch; später reicht `git push`.
 
 ## :material-help: Was ist mit den anderen Repos?
 
@@ -144,9 +155,9 @@ https://heiligerg.github.io/ae-raumklima-bootcamp/
 - [ ] **Fork geklont** mit `git clone`
 - [ ] VS Code im `app/`-Ordner geöffnet
 - [ ] Live Server gestartet (`index.html` in `app/`)
-- [ ] [app/README.md](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/main/app/README.md) gelesen
-- [ ] [app/QUELLEN.md](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/main/app/QUELLEN.md) gelesen
-- [ ] [CODE_OF_CONDUCT.md](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/main/CODE_OF_CONDUCT.md) gelesen
+- [ ] [app/README.md](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/master/app/README.md) gelesen
+- [ ] [app/QUELLEN.md](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/master/app/QUELLEN.md) gelesen
+- [ ] [CODE_OF_CONDUCT.md](https://github.com/HeiligerG/ae-raumklima-bootcamp-codebase/blob/master/CODE_OF_CONDUCT.md) gelesen
 
 !!! success "Geschafft!"
     Deine Entwicklungsumgebung ist bereit.  

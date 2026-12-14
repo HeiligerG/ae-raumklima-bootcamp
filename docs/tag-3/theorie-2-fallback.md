@@ -32,8 +32,8 @@ async function getBundles(serial) {
   } catch (apiError) {
     console.warn('API nicht erreichbar, fallback auf data.json:', apiError);
     const response = await fetch('data.json');
-    const items = await response.json();
-    return items;
+    const data = await response.json();
+    return data.items;
   }
 }
 ```
@@ -53,7 +53,7 @@ async function getBundles(serial) {
 | 9 | Wir schreiben eine **Warnung** in die Konsole (F12 öffnen). |
 | 10 | Wir laden die **lokale Datei** `data.json`. |
 | 11 | Wir lesen sie als JSON. |
-| 12 | Wir geben die lokalen Daten zurück. |
+| 12 | Wir geben wie beim API-Aufruf die Liste `data.items` zurück. |
 
 ## Wann greift der Fallback?
 
@@ -62,6 +62,12 @@ async function getBundles(serial) {
 - **Antwort ist kein gültiges JSON**.
 
 In allen Fällen springt JavaScript in den `catch`-Block.
+
+Die Datei enthält wie die API ein Objekt mit `items`; die
+Bundles darin verwenden `recorded_at` und `readings.bme680`.
+Der Code oben zeigt nur das Laden. Im Hauptprojekt wird beim
+Datei-Fallback zusätzlich die Auswahl auf den Demo-/Dateieintrag
+gesetzt, damit Beispieldaten nicht als Werte eines anderen Sensors erscheinen.
 
 ## Warum einfach halten
 

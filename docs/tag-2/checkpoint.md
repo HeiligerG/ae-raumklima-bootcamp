@@ -15,11 +15,11 @@ Nimm dir 10 Minuten Zeit und geh diese Liste durch.
 ## Was habe ich heute gebaut?
 
 - [ ] Eine `data.json` mit Test-Daten
-- [ ] `loadDashboard()` lädt und zeigt die Daten
-- [ ] `getStatus()` berechnet gut/kritisch/schlecht
+- [ ] `getBundles()` lädt die Daten; `showCurrent()` zeigt sie
+- [ ] `tempStatus()` berechnet den Temperaturstatus nach R1
 - [ ] Die Statusfarbe ändert sich korrekt
 - [ ] Die Verlaufsliste zeigt mehrere Einträge
-- [ ] Bei Fehlern erscheint eine Meldung
+- [ ] Die erwartete Fallback-Warnung erscheint in der Konsole
 
 ## Technische Checks
 
@@ -30,12 +30,13 @@ Nimm dir 10 Minuten Zeit und geh diese Liste durch.
 
 ## Teste deine Statuslogik
 
-Probier diese Werte in `data.json` (im ersten Eintrag) und prüf die Statusfarbe:
+Probier diese Werte in `data.json` (im ersten Eintrag unter
+`readings.bme680`) und prüf die Statusfarbe. Nur `temp_c` geht in R1 ein:
 
 | Temp | Hum | Erwartet |
 |------|-----|----------|
 | 22.0 | 50 | :large_green_circle: Gut |
-| 25.5 | 45 | :large_orange_circle: Kritisch |
+| 25.5 | 45 | :large_green_circle: Gut |
 | 30.0 | 20 | :red_circle: Schlecht |
 
 ## Fragen zum Nachdenken

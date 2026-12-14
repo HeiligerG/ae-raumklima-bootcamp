@@ -4,70 +4,65 @@
     **EDB** steht für **Entwickler Digital Business**. Das ist ein
     separates Team im Bootcamp mit drei Aufgaben:
 
-    1. **Schwellenwerte definieren** – EDB legt fest, wann ein
-       Sensor-Wert "gut", "kritisch" oder "schlecht" ist
-       (basierend auf Raumklima-Standards)
-    2. **Präsentation & Demo-Show** – EDB moderiert die gemeinsame
-       Demo-Show am Tag 4 Abend, präsentiert die
-       Plattform-Gesamtsicht
-    3. **Übergreifende Koordination** – EDB ist die Schnittstelle
-       zwischen AE-Lernenden, PE-Team und Trainer-Team
-       (z. B. für Support bei Demo-Crashes)
+    1. **Nutzung und Regeln klären** – EDB beschreibt die
+       Zielgruppe, dokumentiert das abgestimmte Temperaturmodell R1
+       und prüft dessen verständliche Darstellung.
+    2. **Nutzertests auswerten** – EDB sammelt Beobachtungen und
+       priorisiert Rückmeldungen, statt AE-Code zu schreiben.
+    3. **Ergebnisse und Demo abstimmen** – EDB liefert seine
+       Business-Sicht für den gemeinsamen Abschluss an Tag 5.
+       Moderation und Reihenfolge werden vereinbart; EDB ist
+       nicht pauschal für technischen Support verantwortlich.
 
     **EDB ist NICHT das Plattform-Team** (das ist PE). EDB
-    definiert die **Regeln**, PE liefert die **Plattform**.
+    dokumentiert den aktiven **Regelstand** und begründete
+    Änderungsvorschläge; PE liefert die **Plattform**. Bis zur
+    abgestimmten Freigabe eines Nachfolgers bleibt R1 gültig.
 
-## Schwellenwerte (von EDB vorgegeben)
+## Schwellenwerte (abgestimmtes Bootcampmodell R1)
 
-Diese Werte sind **fix** und kommen direkt von EDB. Du
-verwendest sie in deiner `getStatus()`-Funktion ohne Änderung.
+Für den Pflichtstand gilt das gemeinsam abgestimmte **Bootcampmodell
+R1**. Du verwendest es unverändert in `tempStatus()`.
 
-| Status | Temperatur (°C) | Feuchte (%) | Was tun? |
-|---|---|---|---|
-| :material-check-circle: **gut** | 20 – 24 | 40 – 60 | Normalzustand, nichts tun |
-| :material-alert: **kritisch** | 18 – 26 | 30 – 70 | Achtung, an Monitor bleiben, ggf. lüften |
-| :material-close-circle: **schlecht** | < 18 oder > 26 | < 30 oder > 70 | Anzeige: rot (in deiner App) |
+| Status | Temperatur (°C) | Anzeige |
+|---|---|---|
+| :material-check-circle: **gut** | 20 bis 26 einschliesslich | Grün |
+| :material-alert: **kritisch** | 18 bis unter 20 oder über 26 bis 28 | Orange |
+| :material-close-circle: **schlecht** | Unter 18 oder über 28 | Rot |
 
 ### Erklärung der Schwellen
 
-**Warum 20–24 °C "gut"?** Das ist der übliche Komfortbereich
-für Büro- und Schulungsräume. ASHRAE-Standard empfiehlt
-21–23 °C.
+**Warum 20–26 °C "gut"?** R1 verwendet diesen Bereich als
+gemeinsame Lernregel. Beide Grenzen gehören zu "gut";
+auch 25,5 °C ist deshalb gut.
 
-**Warum 18–26 °C "kritisch" und nicht "gut"?** Noch akzeptabel,
-aber ausserhalb des Komfortbereichs. Kann auf Probleme
-hinweisen (Klimaanlage defekt, Tür offen, viele Leute im Raum).
+**Warum die äusseren Bereiche "kritisch"?** 18 bis unter 20 °C
+und über 26 bis 28 °C bilden die zweite Stufe des Lernmodells.
+18 und 28 °C sind kritisch, nicht schlecht.
 
-**Warum ausserhalb 18–26 °C "schlecht"?** Akute
-Gesundheits-/Komfort-Probleme. Die Plattform selbst könnte
-auch defekt sein, oder die Sensor-Werte sind unrealistisch.
+**Warum ausserhalb 18–28 °C "schlecht"?** So ist die dritte
+Stufe von R1 definiert. Diese Bezeichnung ist keine medizinische
+Bewertung, Gesundheitswarnung oder Aussage über eine Norm.
 
-### Feuchte-Schwellen
+### Feuchteanzeige
 
-**Warum 40–60 % "gut"?** Zu trocken: Schleimhäute, Elektrostatik.
-Zu feucht: Schimmel. 40–60 % ist der Komfortbereich.
-
-**Warum 30–70 % "kritisch"?** Noch OK, aber ausserhalb
-Komfort. Bei 30 % oder weniger kann es zu trocken sein, bei
-70 %+ zu feucht.
-
-**Warum < 30 % oder > 70 % "schlecht"?** Akute
-Probleme (Schimmel-Risiko oder Elektrostatik).
+Die App zeigt `hum_pct` in Prozent. Dieser Wert fliesst nicht
+in R1 ein. Es gibt keinen zusätzlichen Feuchtestatus im
+Pflichtumfang und keine kombinierte Bewertung der Luftqualität.
 
 ### Warum die Werte fix sind
 
-- Du **wählst die Werte nicht selbst** – EDB hat sie basierend
-  auf Standards festgelegt
-- Du **begründest sie nicht selbst** – EDB hat sie begründet
-- Du **dokumentierst sie nicht selbst** – EDB hat sie
-  dokumentiert (siehe diese Seite)
-- Du **verwendest sie nur** in deinem Code (`getStatus()`-Funktion)
+- Du **wählst die Werte nicht selbst** – R1 hält die Apps vergleichbar.
+- Du **erfindest keine Normbegründung** – R1 ist ein Bootcampmodell.
+- EDB hält Regeln und Prüfergebnisse im **bereitgestellten aktiven
+  Kursstand** fest. Eine öffentliche EDB-Website ist nicht bestätigt.
+- Du **verwendest sie** in deinem Code (`tempStatus()`-Funktion)
+  und kannst die Randwerte erklären.
 
-!!! warning "Harte Regel"
-    Wenn du eigene Schwellenwerte verwendest, ist deine App
-    nicht konform mit der EDB-Vorgabe. Bei der Demo-Show kann
-    das zu Disqualifikation führen, weil die App nicht mit den
-    anderen Apps vergleichbar ist.
+!!! note "Gemeinsame Vergleichsbasis"
+    Falls deine Ergebnisse von R1 abweichen, gleiche Funktion
+    und Testwerte mit dem Trainer ab. Es geht um Lernen und
+    eine nachvollziehbare Darstellung, nicht um Disqualifikation.
 
 ## EDB kontaktieren
 
@@ -97,19 +92,18 @@ Ticketsystem. EDB macht mit, ist vor Ort, und antwortet direkt.
     hier. Für alles Interaktive: direkt mit den EDB-Lernenden
     sprechen.
 
-## EDB bei der Demo-Show (Tag 4 Nachmittag)
+## EDB beim gemeinsamen Abschluss (Tag 5)
 
-- EDB moderiert die Show (16:30–17:30)
-- EDB präsentiert die Plattform-Gesamtsicht (live mit Sensoren
-  und Backend)
+- EDB präsentiert Zielgruppe, Regeln, Nutzertests und Erkenntnisse
+- PE zeigt die Plattform-Sicht, AE die jeweilige App
 - AE-Lernende präsentieren ihre Apps einzeln
-- EDB koordiniert die Reihenfolge und hilft bei technischen
-  Problemen
+- Reihenfolge und Moderation werden im bestehenden Tagesrahmen
+  abgesprochen. Technische Probleme gehen an die zuständigen
+  AE-/PE-Trainer, nicht pauschal an EDB.
 
 ## Verwandte Seiten
 
-- [tag-1/projekt-dashboard.md – EDB-Schwellenwerte](../tag-1/projekt-dashboard.md#edb-schwellenwerte)
+- [Temperaturstatus im Projekt Tag 2](../tag-2/projekt-statuslogik-verlauf.md#schritt-3-tempstatus-funktion)
 - [tag-2/projekt-statuslogik-verlauf.md – Statuslogik mit EDB-Werten](../tag-2/projekt-statuslogik-verlauf.md)
 - [tag-3/retro.md – Cross-funktionale Retro mit EDB](../tag-3/retro.md)
-- [Definition of Done](definition-of-done.md) – was EDB bei
-  deiner App prüft
+- [Definition of Done](definition-of-done.md) – dein technischer Selbstcheck

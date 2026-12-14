@@ -15,23 +15,25 @@ Heute war Integrationstag. Prüf deinen Fortschritt.
 
 - [ ] Feedback von anderen Lernenden eingeholt (optional)
 - [ ] App ist mit API verbunden ODER Mock-Fallback funktioniert stabil
-- [ ] Admin-Seite existiert (Raumauswahl oder Grenzwerte)
+- [ ] Admin-Panel mit Sensor-Dropdown nach Seriennummer existiert
 - [ ] Layout und Styling sind aufgeräumt
-- [ ] Demo-Skript ist skizziert
+- [ ] Erste Demo-Ideen sind notiert (optional)
 
 ## Technische Checks
 
 - [ ] App lädt Daten zuverlässig
 - [ ] Fallback funktioniert (wenn API aus, dann Mock)
-- [ ] Admin-Seite ist funktionsfähig
+- [ ] Sensor-Auswahl passt zu den geladenen Daten; Dateidaten zeigen den Demo-/Dateieintrag
+- [ ] Auswahl ist während des gesamten Abrufs gesperrt und wird auch nach Fehlern freigegeben
+- [ ] Frischer Start ohne Sensorliste zeigt Dateidaten (API gezielt blockiert, lokale Datei erreichbar)
 - [ ] Keine offensichtlichen Bugs
 - [ ] Code ist committed und auf deinen Branch gepusht
 
-## Demo-Vorbereitung
+## Demo-Vorbereitung (optional)
 
 - [ ] Es ist klar, wer in der Demo was zeigt
 - [ ] Demo-Skript ist aufgeschrieben
-- [ ] Wir haben die Demo mindestens einmal durchgespielt
+- [ ] Ich habe meinen Beitrag bei Bedarf einmal durchgespielt
 
 ## Fragen zum Nachdenken
 
@@ -47,7 +49,8 @@ Heute war Integrationstag. Prüf deinen Fortschritt.
 
 ## Vorschau Tag 4
 
-Morgen geht's ans Eingemachte: Pflichtumfang fertig, testen, optionale Features, Demo finalisieren. Abends: grosse Demo!
+Morgen ist freies Arbeiten: offene Punkte fertigstellen, testen,
+optionale Features oder Demo-Vorbereitung nach deinem Stand. Die Demo ist an Tag 5.
 
 !!! success "Fast geschafft!"
-    Nur noch ein Tag bis zur Demo. Gute Nacht!
+    Tag 4 bleibt frei, an Tag 5 zeigst du dein Ergebnis. Gute Nacht!

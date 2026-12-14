@@ -9,7 +9,7 @@
 
 | Block | Was passiert |
 |---|---|
-| Probe-Demo (~30 min) | Lernende allein, Trainer im Hintergrund |
+| Probe-Demo (~30 min, Angebot) | Lernende allein, Trainer im Hintergrund |
 | Pause / Backup-Videos (~15 min) | |
 | Live-Demos (~5 min pro Person) | Vor allen, 5 min Slots |
 | Q&A (~15 min) | |
@@ -17,7 +17,7 @@
 
 > Konkrete Uhrzeiten werden im Kurs festgelegt.
 
-## :material-account: Deine Projektpräsentation (5–10 Min)
+## :material-account: Deine Projektpräsentation (ungefähr 5 Min)
 
 ### Skript-Vorlage
 
@@ -29,15 +29,16 @@
 **0:30 – 2:30 | Live-Demo (2 Min)**
 
 App im Browser öffnen (Vollbild!), zeigen:
-- Dashboard: Sensor-Name, Temperatur, Feuchte, Status
-- Live-Daten (Wert ändert sich gerade live)
+- Dashboard: Sensor-Serial, Temperatur, Feuchte, Temperaturstatus R1
+- Datenquelle benennen: PE-Lernplattform, getrennte Referenz,
+  Simulation oder Datei-Fallback; kein Auto-Refresh vorausgesetzt
 - Verlauf: letzte 10 Messungen
-- Falls Snapshot-Fallback: kurz erklären wie es funktioniert
-- Falls Admin-Seite: Sensor-Wechsel demonstrieren
+- Datei-Fallback kurz erklären; Test stört nur API, nicht lokalen Server/Datei
+- Sensor-Dropdown demonstrieren; ein vereinbarter Sensor reicht
 
 **2:30 – 3:30 | Was war schwierig? (1 Min)**
 
-> "Die grösste Hürde war [z. B. die Snapshot-Fallback-Strategie /
+> "Die grösste Hürde war [z. B. die Datei-Fallback-Strategie /
 > die async/await-Syntax / die Status-Berechnung]."
 
 **3:30 – 4:30 | Was hast du gelernt? (1 Min)**
@@ -51,7 +52,7 @@ App im Browser öffnen (Vollbild!), zeigen:
 > "Worauf ich besonders stolz bin: [z. B. das Diagramm mit Chart.js
 > / der Dark Mode / die Admin-Seite]."
 
-**5:00 – 6:00 | Q&A (1 Min)**
+**Q&A im vereinbarten Tagesrahmen**
 
 Antworte kurz auf 1–2 Fragen aus dem Publikum.
 
@@ -63,11 +64,11 @@ Antworte kurz auf 1–2 Fragen aus dem Publikum.
 - [ ] Beamer ist angeschlossen und zeigt deinen Bildschirm
 - [ ] Du weisst, wann du dran bist (Reihenfolge mit Trainer klären)
 - [ ] Du hast Wasser in der Nähe (trockener Mund!)
-- [ ] Backup-Video aufgenommen (für Notfall, 30 s)
+- [ ] Falls gewählt: Backup-Video lokal bereit (für Notfall)
 
 ### Was du NICHT tust
 
-- ❌ **Nicht über die Zeit gehen** – 5–10 Min sind Maximum
+- ❌ **Nicht über die Zeit gehen** – ungefähr 5 Min pro Beitrag, Reihenfolge mit PE/EDB abgestimmt
 - ❌ **Nicht alle Features zeigen** – lieber 2–3 Highlights
 - ❌ **Die Plattform kritisieren** – die kommt vom PE-Team
 - ❌ **Improvisieren bei Problemen** – Backup-Video zeigen

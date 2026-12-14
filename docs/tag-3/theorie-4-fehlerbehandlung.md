@@ -50,7 +50,8 @@ async function getBundles(serial) {
   } catch (apiError) {
     console.warn('API nicht erreichbar:', apiError);
     const response = await fetch('data.json');
-    return await response.json();
+    const data = await response.json();
+    return data.items;
   }
 }
 ```

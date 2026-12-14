@@ -12,12 +12,12 @@ Du zeigst am Ende der Woche deine App vor allen anderen Lernenden und Trainern.
 
 ```mermaid
 flowchart TD
-    V[15:15<br/>Probe-Demo<br/>alleine] --> Q{Backup<br/>fertig?}
-    Q -->|Nein| V2[Backup-Video<br/>aufnehmen<br/>30-60 s]
-    V2 --> Q
-    Q -->|Ja| D[16:30<br/>Live-Demo]
+    V[Freiwillige Probe<br/>alleine] --> Q{Backup<br/>gewaehlt?}
+    Q -->|Ja| V2[Backup-Video<br/>aufnehmen<br/>30-60 s]
+    V2 --> D
+    Q -->|Nein| D[Tag 5<br/>Live-Demo]
     D --> T1[Demo:<br/>App starten,<br/>Daten erklaeren]
-    T1 --> T2[Demo:<br/>Verlauf zeigen,<br/>Snapshot-Fallback]
+    T1 --> T2[Demo:<br/>Verlauf zeigen,<br/>Datei-Fallback]
     T2 --> T3[Demo:<br/>Admin-Panel,<br/>Sensor-Wechsel]
     T3 --> Q2[Q&A]
 
@@ -35,13 +35,12 @@ flowchart TD
 
 | Zeit | Phase | Wer | Inhalt |
 |---|---|---|---|
-| 15:15 | Probe-Demo | Du | Backup-Video aufnehmen |
-| 16:30 | Live-Demo startet | Du | Backup-Video bereit, Ruhe |
-| 16:30–16:31 | Begruessung | Du | "Ich zeige meine App ..." |
-| 16:31–16:35 | App + Live-Daten | Du | App im Browser, Dashboard zeigen |
-| 16:35–16:38 | Verlauf + Snapshot | Du | 10 letzte Messungen, dann WLAN kurz trennen, Snapshot zeigt sich |
-| 16:38–16:40 | Admin-Panel | Du | Sensor-Wechsel demonstrieren |
-| 16:40–16:45 | Q&A | Du | Fragen beantworten |
+| Bei Bedarf vorher | Freiwillige Probe | Du | Optionales Backup aufnehmen |
+| 0:00–0:30 | Begrüssung | Du | "Ich zeige meine App ..." |
+| 0:30–2:30 | App + Daten | Du | Dashboard und tatsächliche Datenquelle zeigen |
+| 2:30–3:30 | Verlauf + Datei-Fallback | Du | Datenweg erklären; nur API gezielt stören, lokale Datei erreichbar lassen |
+| 3:30–4:00 | Admin-Panel | Du | Sensor-Auswahl erklären |
+| 4:00–5:00 | Learnings | Du | Erkenntnis und ggf. kurze Frage |
 
 **Total: ~5 Min pro Person.** Nicht überziehen, das Publikum wird unruhig.
 
@@ -49,33 +48,33 @@ flowchart TD
 
 ### Vorbereitung
 
-- [ ] App läuft lokal und zeigt Live-Daten vom SuvaSense-Backend
-- [ ] Snapshot-Fallback funktioniert (Browser-Cache leeren, neu laden, prüfen ob Initial-Seed greift)
+- [ ] App läuft lokal; Quelle ist bekannt (PE-Lernplattform, Referenz, Simulation oder Datei)
+- [ ] Datei-Fallback gezielt getestet: nur API blockieren, Live Server und Datei erreichbar lassen; auch frisch ohne Sensorliste prüfen, danach Originaladresse wiederherstellen
 - [ ] Alle Pflicht-Features sind umgesetzt
 - [ ] Es gibt keine offensichtlichen Bugs
 - [ ] Die App wurde mit verschiedenen Werten getestet (gut, kritisch, schlecht)
 - [ ] Der Browser ist im Vollbild-Modus
 - [ ] Die Schrift ist gross genug für den Beamer
 - [ ] Ich weiss, was ich in welcher Reihenfolge zeige
-- [ ] **Trainer hat den SuvaSense-Stack laufen** (oder ihr habt Backup-Daten im `localStorage`)
+- [ ] **Gewählte Plattform und Betriebsansprechperson sind bekannt**; bis Ende gemeinsamer Nutzung nicht ungefragt abschalten
 
 ### Ablauf der Demo
 
-1. **Einleitung (1 Min.)**
+1. **Einleitung (~30 s)**
     - Wer bin ich?
     - Was zeigt meine App?
     - Welche Sensoren sind im Schulungsraum verteilt? (Seriennummern)
 
-2. **Live-Demo (3–5 Min.)**
+2. **App-Demo (~3 Min.)**
     - Dashboard zeigen
     - Sensor-Auswahl erklären (welche Seriennummer zeigt was)
-    - Status erklären (Farben)
+    - Temperaturstatus R1 erklären (Farben), Feuchte nur anzeigen
     - Verlauf zeigen (Push-Bundle-Datenstruktur)
-    - Snapshot-Fallback demonstrieren (WLAN kurz aus, App bleibt funktional)
+    - Datei-Fallback erklären (nur API stören, lokaler Server und Datei bleiben erreichbar)
     - Admin-Seite zeigen (falls vorhanden)
     - Optionales Feature zeigen (falls vorhanden, z. B. Lux aus VEML7700)
 
-3. **Herausforderungen & Learnings (1–2 Min.)**
+3. **Herausforderungen & Learnings (~1–1,5 Min.)**
     - Was war schwierig? (z. B. push-bundle-Struktur vs. einfaches Array)
     - Was haben wir gelernt? (z. B. async/await, try/catch)
     - Was würden wir nächstes Mal anders machen?
@@ -93,12 +92,12 @@ flowchart TD
 
 ### Verlauf & Logik
 - Verlauf einblenden
-- Erklären, wie sich der Status aus temp_c / hum_pct berechnet
+- Erklären, wie sich der Temperaturstatus R1 nur aus temp_c berechnet
 - Zeigen, was bei kritischen Werten passiert
 
-### Live-Integration & Snapshot
-- WLAN kurz trennen → App fällt automatisch auf localStorage-Snapshot zurück
-- Wieder verbinden → Live-Daten sind zurück
+### Live-Integration & Datei-Fallback
+- Datenquelle nennen, API gezielt blockieren → Demo-Dateidaten, Auswahl passt
+- Blockierung entfernen / Originaladresse wiederherstellen → Live erneut laden
 - Optional: Bonus-Feature zeigen
 ```
 

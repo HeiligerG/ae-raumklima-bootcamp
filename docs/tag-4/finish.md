@@ -2,7 +2,8 @@
 
 ## :material-target: Ziel
 
-Schliesse alle offenen Pflichtaufgaben ab. Nutze die Definition of Done.
+Tag 4 bleibt frei. Wenn du offene Pflichtaufgaben aus Tag 1–3
+fertigstellen willst, nutze diese Liste und die Definition of Done.
 
 ## Pflicht-Checkliste
 
@@ -10,24 +11,24 @@ Geh diese Liste Punkt für Punkt durch. Alles muss abgehakt sein.
 
 ### Dashboard
 
-- [ ] Raumname wird korrekt angezeigt
+- [ ] Sensor ist im Dropdown durch seine Seriennummer erkennbar
 - [ ] Temperatur wird in °C angezeigt
 - [ ] Luftfeuchtigkeit wird in % angezeigt
-- [ ] Status wird korrekt berechnet (gut/kritisch/schlecht)
+- [ ] Temperaturstatus wird nach R1 berechnet (gut/kritisch/schlecht)
 - [ ] Statusfarbe passt zum Status (grün/orange/rot)
 
 ### Daten
 
 - [ ] Daten werden aus `data.json` oder API geladen
 - [ ] Fallback-Strategie funktioniert
-- [ ] Fehlerfall wird angezeigt («Keine Daten verfügbar»)
+- [ ] Fehler werden in der Konsole geloggt; eine zusätzliche Fehler-UI ist optional
 - [ ] Verlaufsliste zeigt die letzten Messungen
 
 ### Admin
 
-- [ ] Admin-Seite oder Einstellungen-Panel existiert
-- [ ] Raum kann gewechselt werden
-- [ ] ODER Grenzwerte können angepasst werden
+- [ ] Admin-Panel mit Sensor-Dropdown existiert
+- [ ] Sensor kann gewechselt werden, Daten passen zur Auswahl
+- [ ] Auswahl bleibt während API-/Dateiabruf gesperrt und wird danach freigegeben
 
 ### Allgemein
 
@@ -48,16 +49,17 @@ Notiere, was noch fehlt, und arbeite es ab:
 ## Typische Lücken
 
 ??? bug "Status ändert sich nicht"
-    Prüf: Wird `getStatus()` nach dem Laden der Daten aufgerufen?  
+    Prüf: Wird `showStatus()` nach dem Laden aufgerufen und liest es `readings.bme680.temp_c` für `tempStatus()`?
     Prüf: Wird die CSS-Klasse korrekt gesetzt (`element.className = 'status ' + status`)?
 
 ??? bug "Verlaufsliste ist leer"
     Prüf: Ist `renderHistory()` nach dem Laden aufgerufen?  
     Prüf: Existiert das HTML-Element mit der ID `history-list`?
 
-??? bug "Fehlerfall wird nie gezeigt"
-    Prüf: Greift das `catch` im `try/catch`-Block?  
-    Prüf: Funktioniert `showError()` und ändert es die richtigen Elemente?
+??? bug "Datei-Fallback zeigt nichts"
+    Prüf: Greift das `catch` in `getBundles` (Konsole)?
+    Prüf: Bleiben Live Server und `data.json` erreichbar und geben
+    beide Ladepfade `data.items` zurück? Eine Fehler-UI ist optional.
 
 ## Nach dem Abhaken
 

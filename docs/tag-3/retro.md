@@ -1,9 +1,10 @@
 # Cross-funktionale Retro (AE + PE + EDB)
 
-!!! info "Wichtigste Änderung"
-    Im aktuellen Bootcamp findet die Retro **im grossen Team** statt
-    – **AE-Lernende + PE-Team + EDB zusammen** (alle ~10–15
-    Personen). Das ist ein **cross-funktionales Retro**.
+!!! info "Optionale Reflexionsvorlage"
+    Diese Seite bietet Fragen für eine bei Bedarf vereinbarte
+    **cross-funktionale Retro** mit AE, PE und EDB. Sie setzt
+    keinen zusätzlichen 45-Minuten-Pflichttermin voraus und
+    ersetzt weder U2 (MQTT-Nachricht übergeben) noch U3 (geprüftes Verbindungspaket).
 
     Ziel: Nicht nur "was lief gut/schlecht bei mir", sondern
     **"was waren die grössten Probleme, Schwierigkeiten und Blocker
@@ -14,13 +15,14 @@
 
 !!! info "Wer ist EDB nochmal?"
     EDB = **Entwickler Digital Business**. Verantwortlich für
-    **Schwellenwerte** (gut/kritisch/schlecht), die **Demo-Show**
-    am Tag 4, und **übergreifende Koordination**. EDB ist **nicht
+    Dokumentation von **R1**, Nutzertests und die Business-Sicht
+    beim Abschluss an Tag 5. Moderation wird vereinbart. EDB ist **nicht
     PE** (das ist das Plattform-Team). Siehe [projekt/edb.md](../projekt/edb.md).
 
 ## Wann?
 
-Mittwoch Vormittag (08:15–09:00) im Tagesplan von Tag 3.
+Bei Bedarf im bestehenden Kursrahmen mit den Trainern abstimmen.
+Die V2-Tagesabfolge und der freie Tag 4 bleiben unverändert.
 
 ## Was du davor machst (5 Min alleine)
 
@@ -36,9 +38,9 @@ Bevor die Retro startet, **reflektierst du kurz allein**:
 Schreib deine Antworten auf eine Karteikarte oder in dein
 Notizbuch. Du wirst sie gleich verwenden.
 
-## Ablauf (45 Min, alle zusammen)
+## Möglicher Ablauf (Teile nach Bedarf auswählen)
 
-### 1. Geteilte Highlights (10 Min)
+### 1. Geteilte Highlights
 
 Im Kreis, jede Person 30 Sekunden:
 
@@ -47,7 +49,7 @@ Im Kreis, jede Person 30 Sekunden:
 Kurze Statements, kein Detail. Trainer moderiert und schreibt
 die Highlights auf ein Whiteboard oder Padlet.
 
-### 2. Probleme und Blocker sammeln (15 Min) — **der Kern**
+### 2. Probleme und Blocker sammeln — **der Kern**
 
 Immer noch im Kreis. Jetzt mit **Struktur**:
 
@@ -68,7 +70,7 @@ Immer noch im Kreis. Jetzt mit **Struktur**:
 - **Andere fragen, nicht nur beschweren** – "Hat jemand das auch
   gesehen?" aktiviert die cross-funktionale Hilfe
 
-### 3. Blocker im Detail (10 Min)
+### 3. Blocker im Detail
 
 Die **drei wichtigsten Blocker** (vom Trainer priorisiert) werden
 im Detail diskutiert:
@@ -81,16 +83,16 @@ im Detail diskutiert:
 Der Trainer oder ein EDB-Vertreter moderiert. Pro Blocker wird
 ein **Owner** bestimmt, der sich bis zum nächsten Tag drum kümmert.
 
-### 4. Was hat gut funktioniert? (5 Min)
+### 4. Was hat gut funktioniert?
 
 Nicht nur Probleme – auch positive Dinge sichtbar machen:
 
-- "Das Snapshot-Fallback funktioniert super, gestern beim
+- "Der Datei-Fallback funktioniert super, gestern beim
   Backend-Crash hat die App weitergerendert"
 - "Die Joint-Session mit PE gestern war super, wir haben den
   Datenvertrag sofort geklärt"
 
-### 5. Verabschiedung und Verantwortlichkeiten (5 Min)
+### 5. Verabschiedung und Verantwortlichkeiten
 
 Der Trainer fasst zusammen:
 
@@ -127,13 +129,13 @@ Du bist in der Retro **aktiv**:
   sichtbares Board (oder ins Wiki)
 - **EDB-Vertreter** meldet sich bei Lernenden mit Blocker direkt
   (insbesondere zu Schwellenwerten und Demo-Show-Vorbereitung)
-- **Vor Tag 4** (Stresstest-Tag) sollten die Top-Blöcker gelöst sein
-- **In der Tag-4-Reflexion** (Checkpoint) wird nachgeprüft, was
-  gelöst wurde
+- **Offene Blocker** nach Zuständigkeit verfolgen; Tag 4 bleibt frei,
+  kein zusätzlicher Stresstest-Pflichtblock
+- **Bei einem freiwilligen Selbstcheck** kann nachgeprüft werden,
+  was gelöst wurde
 
 !!! info "Verwandte Seiten"
-    - [tag-3/index.md](index.md) – wo die Retro im Tagesplan liegt
+    - [tag-3/index.md](index.md) – reguläre V2-Tagesabfolge
     - [tag-3/integration.md](integration.md) – die Probleme aus
       der End-to-End-Integration können hier diskutiert werden
-    - [Definition of Done](../projekt/definition-of-done.md) – was
-      muss erfüllt sein, damit wir Retro überspringen können
+    - [Definition of Done](../projekt/definition-of-done.md) – technischer Selbstcheck

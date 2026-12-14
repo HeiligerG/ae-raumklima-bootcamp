@@ -6,11 +6,12 @@
 
 ## Vorbedingung
 
-Der Ordner `uebungen/tag-2/` im ae-codebase-Repo ist **leer**.
+Lege `uebungen/tag-2/` im eigenen Codebase-Fork selbst an,
+falls der Ordner fehlt. Git speichert keine leeren Ordner.
+Der Übungsordner startet **leer**.
 Du fängst bei null an. Du brauchst aber:
 
-- Eine lauffähige `data.json`-Datei im **Hauptprojekt** `app/`.
-  Falls du noch keine hast: siehe Schritt 0.
+- Eine eigene `data.json` direkt im Übungsordner, siehe Schritt 0.
 
 ## Was du am Ende hast
 
@@ -27,10 +28,11 @@ lokalen `data.json` lädt und die wichtigsten Felder anzeigt.
 
 **Lernziel**: Du weisst, wie eine `data.json` aussehen muss.
 
-### Vorbereitung (nur falls du keine hast)
+### Vorbereitung
 
-Im Ordner `app/` (Hauptprojekt, **nicht** `uebungen/`) erstelle
-oder nimm eine vorhandene `data.json`. Inhalt:
+Erstelle `uebungen/tag-2/data.json`, direkt neben der späteren
+`index.html`. Diese isolierte Übung verwendet bewusst flache
+Lernobjekte, nicht die verschachtelten Bundles aus `app/`. Inhalt:
 
 ```json
 {
@@ -203,11 +205,15 @@ die Funktion ein (siehe nächster Schritt).
 
 **Lernziel**: Du kannst mit `fetch` eine lokale JSON-Datei laden.
 
-### Tippe das in `script.js` (ersetze den TODO)
+### Tippe das in `script.js`
+
+Ersetze die **ganze bisherige Funktion `loadData` und ihren
+Aufruf `loadData();`** aus Schritt 3 durch den folgenden Block.
+Füge ihn nicht innerhalb der alten Funktion ein:
 
 ```javascript
 async function loadData() {
-  const response = await fetch('../app/data.json');
+  const response = await fetch('data.json');
   const data = await response.json();
   return data;
 }
@@ -224,9 +230,10 @@ async function showFirst() {
 showFirst();
 ```
 
-> Hinweis zum Pfad: `../app/data.json` geht **eine Ebene hoch**
-> und dann in `app/`. Falls deine `data.json` woanders liegt:
-> passe den Pfad an.
+> Hinweis zum Pfad: `data.json` liegt neben dieser Übungs-HTML.
+> Öffne `uebungen/tag-2/` in VS Code und starte dort Live Server.
+> Die Übung hängt weder von dessen Repository-Wurzel noch von
+> den Daten oder dem Entwicklungsstand in `app/` ab.
 
 ### Probier es aus
 
@@ -236,7 +243,7 @@ jetzt durch echte Werte ersetzt: `23.4 °C` und der Zeitstempel.
 ### Was schiefgehen kann
 
 - **`Failed to fetch`**. Pfad ist falsch. Prüfe:
-  `data.json` liegt wirklich in `app/`?
+  `data.json` liegt wirklich neben der Übungs-`index.html`?
 - **`Cannot read property 'items' of undefined`**. JSON ist
   anders aufgebaut (z. B. ein direktes Array statt Objekt
   mit `items`-Feld).
@@ -298,6 +305,9 @@ Auch das klappt **ganz ohne** `localStorage`.
 ??? success "Lösung anzeigen"
     Hier ist die vollständige Lösung für Tag 2:
 
+    `uebungen/tag-2/data.json`: Verwende unverändert die drei
+    flachen Lernobjekte aus Schritt 0, direkt neben `index.html`.
+
     `uebungen/tag-2/index.html`:
 
     ```html
@@ -345,7 +355,7 @@ Auch das klappt **ganz ohne** `localStorage`.
 
     ```javascript
     async function loadData() {
-      const response = await fetch('../app/data.json');
+      const response = await fetch('data.json');
       const data = await response.json();
       return data;
     }
@@ -382,5 +392,5 @@ Diese Übung ist nur das Aufwärmen.
 
 ## Querverweise
 
-- [Theorie-Happen Tag 2](../tag-2/index.md)
+- [Theorie-Happen Tag 2](../../tag-2/index.md)
 - [Übungs-Schritt-Template](../uebung-schritt-template.md)

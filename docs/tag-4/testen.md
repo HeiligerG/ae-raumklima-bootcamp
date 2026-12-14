@@ -10,7 +10,7 @@ Finde und behebe alle Fehler in deiner App, bevor du die Demo zeigst.
 flowchart TD
     Start[App zeigt<br/>nicht die<br/>erwarteten Daten] --> Q1{API-Request<br/>erfolgreich?}
     Q1 -->|Nein| Q2{Server<br/>erreichbar?}
-    Q2 -->|Nein| A1[Snapshot aus<br/>localStorage<br/>verwenden]
+    Q2 -->|Nein| A1[Datei-Fallback<br/>data.json<br/>pruefen]
     Q2 -->|Ja| A2[curl manuell<br/>probieren<br/>welche URL?]
     A2 --> Q3{JSON in<br/>Antwort?}
     Q3 -->|Nein| A3[Backend-Log<br/>pruefen<br/>mgmt docker logs]
@@ -70,7 +70,7 @@ Geh jeden Bereich deiner App durch:
 - [ ] Richtige `temp_c` und `hum_pct` werden angezeigt?
 - [ ] Status passt zu den Werten?
 - [ ] Verlaufsliste zeigt mehrere Push-Bundles?
-- [ ] Snapshot ist im LocalStorage gespeichert (DevTools → Application)?
+- [ ] API und Datei liefern dasselbe Objekt-mit-`items`-Format?
 
 ### 3. Status-Test
 
@@ -80,22 +80,25 @@ Setze in `data.json` verschiedene BME680-Werte und prüfe:
 |---|---|---|
 | 22.0 | 50 | Gut |
 | 23.0 | 41 | Gut |
-| 25.5 | 45 | Kritisch |
+| 25.5 | 45 | Gut |
 | 18.5 | 60 | Kritisch |
 | 30.0 | 20 | Schlecht |
 | 15.0 | 80 | Schlecht |
 
-### 4. Snapshot-Fallback-Test
+Die Feuchteanzeige ist separat; nur die Temperatur bestimmt den R1-Status.
 
-- [ ] App frisch laden (Cache leeren) → Seed aus `data.json` greift
-- [ ] WLAN trennen → App zeigt weiterhin Werte (aus `localStorage`)
-- [ ] WLAN wieder verbinden → App holt neue Daten
-- [ ] `localStorage.clear()` + `data.json` umbenennen → Fehlermeldung erscheint
+### 4. Datei-Fallback-Test
+
+- [ ] Nach Live-Lauf nur API-Anfragen blockieren oder `API_BASE` temporär falsch setzen; lokalen Live Server und Datei erreichbar lassen
+- [ ] Sensor wechseln → Dateidaten und Konsolenwarnung, Auswahl zeigt Demo-/Dateieintrag
+- [ ] Frisch ohne Sensorliste starten → Dateidaten erscheinen ebenfalls
+- [ ] Auswahl ist beim gesamten Laden gesperrt, auch beim Start und beim Fallback; nach Fehlern wieder frei
+- [ ] Blockierung entfernen bzw. Originaladresse wiederherstellen → Live-Daten erneut prüfen
 
 ### 5. Admin-Test
 
 - [ ] Sensor wechseln → Daten ändern sich?
-- [ ] Grenzwerte ändern → Status reagiert?
+- [ ] Auswahl und geladene Daten passen zusammen? Kein Grenzwerteditor nötig.
 
 ### 6. Responsive-Test
 
@@ -122,16 +125,18 @@ Alles, was **rot** ist, ist ein Fehler. Alles, was **gelb** ist, ist eine Warnun
     **Lösung**: Live Server starten, Pfad prüfen (relativ zur HTML-Datei).
 
 ??? bug "Status bleibt immer gleich"
-    **Ursache**: `getStatus()` wird mit falschen oder keinen Werten aufgerufen.  
-    **Lösung**: `console.log(tempC, humPct)` in `getStatus()` einbauen.
+    **Ursache**: `tempStatus()` wird mit falschem Temperaturfeld aufgerufen.
+    **Lösung**: `items[0].readings.bme680.temp_c` in `showStatus()` prüfen.
 
 ??? bug "element.textContent is null"
     **Ursache**: HTML-Element mit der ID existiert nicht.  
     **Lösung**: IDs in HTML und JavaScript abgleichen.
 
-??? bug "Snapshot zeigt alte Werte"
-    **Ursache**: API liefert nicht, App greift auf alten Snapshot zurück.  
-    **Lösung**: `localStorage.removeItem('snapshot:SN12345')` in der Konsole, dann Reload.
+??? bug "Anzeige zeigt alte Werte"
+    **Ursache**: API kann erfolgreich ältere Messungen liefern, oder die
+    App zeigt nach einem API-Fehler feste Dateidaten.
+    **Lösung**: Network-Antwort, `recorded_at` und Konsolenwarnung prüfen.
+    Alte Daten allein lösen keinen Fallback aus; keine zusätzliche Altdatenfunktion nötig.
 
 ??? bug "Push-Bundle enthält kein BME680"
     **Ursache**: PE-Team publiziert nur `veml7700` und `system`, kein `bme680`.  
@@ -141,7 +146,7 @@ Alles, was **rot** ist, ist ein Fehler. Alles, was **gelb** ist, ist eine Warnun
 
 - [ ] Alle 6 Testbereiche geprüft
 - [ ] Status-Test mit 6 verschiedenen Wertepaaren
-- [ ] Snapshot-Fallback einmal mit und ohne API getestet
+- [ ] Datei-Fallback nach Live-Lauf und beim frischen Start ohne Sensorliste getestet
 - [ ] Browser-Konsole ist sauber (keine roten Fehler)
 - [ ] Gefundene Bugs sind behoben oder dokumentiert
 

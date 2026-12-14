@@ -95,7 +95,9 @@ Karte. Sie zeigt Platzhalter, bis JS sie füllt.
 
 ### Datei
 
-Ersetze den Inhalt von `index.html` durch:
+Ersetze nur den vorhandenen `<main>…</main>`-Block in
+`index.html` durch folgenden Block. Behalte das HTML-Grundgerüst
+mit der CSS-Einbindung im `<head>` und dem `<script>` am Ende:
 
 ```html
 <main>

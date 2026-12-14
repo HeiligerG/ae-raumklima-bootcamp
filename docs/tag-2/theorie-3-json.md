@@ -12,6 +12,8 @@ Du kannst **JSON** lesen und die wichtigsten Felder herauspicken.
 Text-Format, mit dem **Daten** ausgetauscht werden. Es sieht aus
 wie JavaScript, ist aber **nur Text**.
 
+Ein isoliertes, flaches Grundlagenbeispiel (nicht das Projektformat):
+
 ```json
 {
   "id": "abc-123",
@@ -32,20 +34,19 @@ Du kannst **Objekte in Listen** und **Listen in Objekten** haben.
 
 ## Beispiel: Sensormesswerte
 
-Unser Server liefert eine **Liste** von Messwerten:
+Unser Server und die Projektdatei `app/data.json` liefern ein
+**Objekt mit einer Liste** von Messwert-Bundles (hier ein Auszug):
 
 ```json
 {
   "items": [
     {
-      "timestamp": "2024-01-01T08:30:00Z",
-      "temperature": 23.4,
-      "humidity": 42.0
+      "recorded_at": "2024-01-01T08:30:00Z",
+      "readings": { "bme680": { "temp_c": 23.4, "hum_pct": 42.0 } }
     },
     {
-      "timestamp": "2024-01-01T08:25:00Z",
-      "temperature": 23.2,
-      "humidity": 42.1
+      "recorded_at": "2024-01-01T08:25:00Z",
+      "readings": { "bme680": { "temp_c": 23.2, "hum_pct": 42.1 } }
     }
   ]
 }
@@ -57,11 +58,14 @@ Unser Server liefert eine **Liste** von Messwerten:
 
 - Ganz oben ist ein **Objekt** mit einem Schlüssel `items`.
 - `items` ist eine **Liste** von Objekten.
-- Jedes Objekt hat `timestamp`, `temperature`, `humidity`.
+- Jedes Bundle hat `recorded_at` und ein Objekt `readings`.
+- `readings.bme680` enthält `temp_c` und `hum_pct`.
 
 ## In JavaScript verwenden
 
-JSON kannst du direkt in JavaScript-Objekte **umwandeln**:
+JSON kannst du direkt in JavaScript-Objekte **umwandeln**.
+Die folgenden flachen Beispiele sind isoliert, damit du
+`JSON.parse` und `JSON.stringify` einzeln ausprobieren kannst:
 
 ```javascript
 const text = '{"temperature": 23.4, "humidity": 42.0}';
