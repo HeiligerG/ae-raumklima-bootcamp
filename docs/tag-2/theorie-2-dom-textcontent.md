@@ -20,16 +20,16 @@ html
     └── main
         └── section#temp-card
             ├── h1
-            └── p
+            └── p#temp-value
 ```
 
 ## Ein Element finden: `getElementById`
 
-Du hast ein Element mit `id="temp-card"`. So findest du es mit
+Du hast ein Wertelement mit `id="temp-value"`. So findest du es mit
 JavaScript:
 
 ```javascript
-const element = document.getElementById('temp-card');
+const element = document.getElementById('temp-value');
 ```
 
 `document` ist der ganze Baum. `getElementById` sucht nach der ID
@@ -41,12 +41,15 @@ und gibt das Element zurück. Existiert die ID nicht, gibt es
 Du willst den Text im Element ändern. So:
 
 ```javascript
-const element = document.getElementById('temp-card');
+const element = document.getElementById('temp-value');
 element.textContent = '23.4 °C';
 ```
 
 Der Browser aktualisiert die Seite **sofort**. Du siehst den neuen
 Text im Element.
+
+Wir ändern nur das `<p>` mit dem Wert. `textContent` auf der
+ganzen Karte `temp-card` würde auch Überschrift und Kindelemente entfernen.
 
 ## Die goldene Regel: `textContent`, nie `innerHTML`
 
@@ -68,8 +71,8 @@ führt der Browser das aus. Das ist ein Sicherheits-Risiko.
 Im Konsolen-Browser (F12):
 
 ```javascript
-document.getElementById('temp-card').textContent = '23.4 °C';
+document.getElementById('temp-value').textContent = '23.4 °C';
 ```
 
-Wenn deine HTML-Seite ein Element mit `id="temp-card"` hat,
+Wenn deine HTML-Seite ein Element mit `id="temp-value"` hat,
 siehst du den Text sofort.

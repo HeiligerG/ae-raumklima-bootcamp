@@ -6,7 +6,9 @@
 
 ## Vorbedingung
 
-Der Ordner `uebungen/tag-1/` im ae-codebase-Repo ist **leer**.
+Lege im eigenen Codebase-Fork die Ordner `uebungen/` und darin
+`tag-1/` selbst an, falls sie fehlen. Git speichert keine leeren
+Ordner. Der Übungsordner startet **leer**.
 Das ist Absicht. Lass dich nicht verunsichern: am Ende hast du
 eine funktionierende Mini-Web-Seite.
 
@@ -261,6 +263,6 @@ Diese Übung ist nur das Aufwärmen.
 
 ## Querverweise
 
-- [Theorie-Happen Tag 1](../tag-1/index.md)
+- [Theorie-Happen Tag 1](../../tag-1/index.md)
 - [Übungs-Schritt-Template](../uebung-schritt-template.md)
-- [Projekt Tag 1](../tag-1/projekt-dashboard.md)
+- [Projekt Tag 1](../../tag-1/projekt-dashboard.md)

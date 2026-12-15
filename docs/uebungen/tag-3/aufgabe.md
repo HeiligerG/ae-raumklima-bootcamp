@@ -6,12 +6,17 @@
 
 ## Vorbedingung
 
-Der Ordner `uebungen/tag-3/` im ae-codebase-Repo ist **leer**.
-Du brauchst die `data.json` aus Tag 2 im Hauptprojekt `app/`.
+Lege `uebungen/tag-3/` im eigenen Codebase-Fork selbst an,
+falls der Ordner fehlt. Git speichert keine leeren Ordner.
+Kopiere die flache Übungsdatei `data.json` aus
+`uebungen/tag-2/` hierher, direkt neben die neue `index.html`.
+Falls du Tag 2 nicht bearbeitet hast, lege sie mit den drei
+Einträgen aus [Schritt 0 der Übung Tag 2](../tag-2/aufgabe.md#schritt-0-eine-datajson-vorbereiten)
+an. Verwende nicht die verschachtelten Projektdaten aus `app/`.
 
 ## Was du am Ende hast
 
-Eine Seite, die drei Push-Bundles anzeigt und für jeden
+Eine Seite, die drei vereinfachte Lernobjekte anzeigt und für jedes
 **eine Statuslogik** berechnet (gut / kritisch / schlecht).
 **Kein `localStorage`** – bewusst weggelassen.
 
@@ -75,7 +80,8 @@ Liste oben, Status-Auswertung unten.
 
 ### Probier es aus
 
-Live-Server starten. Die Seite zeigt zwei Überschriften und
+Öffne `uebungen/tag-3/` in VS Code und starte Live Server mit
+der dortigen `index.html`. Die Seite zeigt zwei Überschriften und
 leere Bereiche.
 
 ---
@@ -180,7 +186,7 @@ in einer Liste anzeigen.
 
 ```javascript
 async function loadBundles() {
-  const response = await fetch('../app/data.json');
+  const response = await fetch('data.json');
   const data = await response.json();
   return data.items;
 }
@@ -266,6 +272,10 @@ Statuslogik anwendet und das Ergebnis zusammenfasst – alles
 ??? success "Lösung anzeigen"
     Hier ist die vollständige Lösung für Tag 3:
 
+    `uebungen/tag-3/data.json`: die flache Übungsdatei aus Tag 2
+    in denselben Ordner wie diese `index.html` kopieren. Ihre
+    Felder heissen `timestamp`, `temperature` und `humidity`.
+
     `uebungen/tag-3/index.html`:
 
     ```html
@@ -340,7 +350,7 @@ Statuslogik anwendet und das Ergebnis zusammenfasst – alles
     }
 
     async function loadBundles() {
-      const response = await fetch('../app/data.json');
+      const response = await fetch('data.json');
       const data = await response.json();
       return data.items;
     }
@@ -391,6 +401,6 @@ Im **Projekt Tag 3** baust du den V2-2-stufig-Fallback ein
 
 ## Querverweise
 
-- [Theorie-Happen Tag 3](../tag-3/index.md)
+- [Theorie-Happen Tag 3](../../tag-3/index.md)
 - [Übungs-Schritt-Template](../uebung-schritt-template.md)
-- [Fallback-Strategie](../projekt/fallback-strategie.md)
+- [Fallback-Strategie](../../projekt/fallback-strategie.md)

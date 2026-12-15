@@ -45,7 +45,7 @@ Fallback greift sauber.
 
 ## Was baust du heute?
 
-- [Übung: Statuslogik ohne `localStorage`](../../docs/uebungen/tag-3/aufgabe.md).
+- [Übung: Statuslogik ohne `localStorage`](../uebungen/tag-3/aufgabe.md).
 - [Projekt: Sensor-Dropdown und API-Fallback](integration.md).
 
 ## Definition of Done
@@ -53,7 +53,10 @@ Fallback greift sauber.
 - [ ] App lädt Daten vom API oder Fallback (`data.json`).
 - [ ] Dropdown für Sensoren ist da.
 - [ ] **Fallback aktiv getestet** mit einer der zwei Varianten
-      dokumentiert (Server killen **oder** DevTools-Offline).
+      dokumentiert (nur API-Anfragen blockieren **oder** temporär
+      falsche API-Basisadresse; lokalen Live Server und Datei
+      erreichbar lassen). Nach Live-Lauf und bei frischem Start
+      ohne Sensorliste prüfen, danach Originaladresse wiederherstellen.
 - [ ] **Kein `localStorage`** im Code.
 - [ ] Layout funktioniert auf Mobile und Desktop.
 - [ ] Code committed und gepusht.

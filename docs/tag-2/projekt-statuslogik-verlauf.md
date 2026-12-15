@@ -51,19 +51,16 @@ Falls du noch keine `data.json` hast, lege eine im Ordner
 {
   "items": [
     {
-      "timestamp": "2024-01-01T08:30:00Z",
-      "temperature": 23.4,
-      "humidity": 42.0
+      "recorded_at": "2024-01-01T08:30:00Z",
+      "readings": { "bme680": { "temp_c": 23.4, "hum_pct": 42.0 } }
     },
     {
-      "timestamp": "2024-01-01T08:25:00Z",
-      "temperature": 22.9,
-      "humidity": 43.1
+      "recorded_at": "2024-01-01T08:25:00Z",
+      "readings": { "bme680": { "temp_c": 22.9, "hum_pct": 43.1 } }
     },
     {
-      "timestamp": "2024-01-01T08:20:00Z",
-      "temperature": 17.5,
-      "humidity": 48.0
+      "recorded_at": "2024-01-01T08:20:00Z",
+      "readings": { "bme680": { "temp_c": 17.5, "hum_pct": 48.0 } }
     }
   ]
 }
@@ -71,6 +68,13 @@ Falls du noch keine `data.json` hast, lege eine im Ordner
 
 > Hinweis: Das letzte Bundle hat absichtlich **17.5 °C**, damit
 > du später einen **schlechten** Status angezeigt bekommst.
+
+Datei und API verwenden denselben Aufbau: `items` enthält die
+Bundles. In jedem Bundle steht die Zeit unter `recorded_at`,
+die Temperatur unter `readings.bme680.temp_c` und die Feuchte
+unter `readings.bme680.hum_pct`. Die Punkte folgen den
+verschachtelten Objekten; wir wandeln die Daten nicht um.
+Die Datei enthält die Beispieldaten des Demo-Sensors `DEMO-001`.
 
 ### Probier es aus
 
@@ -186,12 +190,14 @@ In `script.js`, füge hinzu:
 ```javascript
 async function showCurrent(items) {
   const latest = items[0];
-  updateTemp(latest.temperature);
-  updateHum(latest.humidity);
+  updateTemp(latest.readings.bme680.temp_c);
+  updateHum(latest.readings.bme680.hum_pct);
 }
 ```
 
-In `script.js`, am Ende (über den alten Aufrufen):
+In `script.js`, am Ende. Entferne die bisherigen
+`updateTemp(...)`-/`updateHum(...)`-Beispielaufrufe, falls du
+sie dort zum Testen eingetragen hast:
 
 ```javascript
 getBundles('DEMO-001').then(showCurrent);
@@ -206,7 +212,7 @@ Temperatur aus `data.json` (23.4 °C) und Luftfeuchtigkeit
 ### Was schiefgehen kann
 
 - **Karten bleiben leer**. `showCurrent` wird nicht
-  aufgerufen oder `latest.temperature` ist `undefined`.
+  aufgerufen oder `latest.readings.bme680.temp_c` ist `undefined`.
 
 ---
 
@@ -229,7 +235,7 @@ function renderHistory(items) {
 
   items.forEach(item => {
     const li = document.createElement('li');
-    li.textContent = item.timestamp + '  ' + item.temperature + ' °C';
+    li.textContent = item.recorded_at + '  ' + item.readings.bme680.temp_c + ' °C';
     list.appendChild(li);
   });
 }
@@ -274,7 +280,7 @@ In `script.js`, füge hinzu:
 
 ```javascript
 function showStatus(items) {
-  const status = tempStatus(items[0].temperature);
+  const status = tempStatus(items[0].readings.bme680.temp_c);
   const el = document.getElementById('temp-status');
 
   el.textContent = status;
@@ -331,7 +337,10 @@ Status in Tag 3 mit echten Variationen.
 ## Wie weiter?
 
 Im **Projekt Tag 3** baust du den Sensor-Dropdown und testest
-den Fallback **aktiv** (Server "killen", Offline-Modus).
+den Fallback **aktiv**: nur API-Anfragen blockieren oder die
+API-Adresse vorübergehend falsch setzen. Der lokale Live Server
+und `data.json` bleiben erreichbar; danach die Originaladresse
+wiederherstellen.
 
 ## Wo gibt's Hilfe?
 

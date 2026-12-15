@@ -10,7 +10,8 @@ Er legt fest:
 - Welche Endpunkte gibt es?
 
 Im Bootcamp nutzen wir das **SuvaSense-Backend**. Es ist die einzige
-Datenquelle und wird vom Trainerteam zentral bereitgestellt
+Datenquelle für Live-Daten. Die Trainer wählen vor U3 die
+PE-Lernplattform oder eine getrennte Referenzplattform
 (siehe [Architektur](architektur.md)). Diese Schnittstelle ist gleichzeitig
 die Wahrheit für die Lernenden-App **und** das System, mit dem die
 Plattformentwickler ihre Sensoren einspeisen.
@@ -264,16 +265,17 @@ if (bundles && bundles.length > 0) {
 }
 ```
 
-!!! tip "Snapshot-Strategie"
-    Falls die API nicht erreichbar ist, nutzt eure App den letzten
-    erfolgreichen Snapshot aus `localStorage`. Mehr dazu in
+!!! tip "Datei-Fallback"
+    Das isolierte Fetch-Beispiel oben liefert bei Fehlern `null`.
+    Im Hauptprojekt lädt `getBundles` stattdessen `data.json`,
+    ebenfalls als Objekt mit `items`, ohne `localStorage`. Mehr dazu in
     [Integration am Tag 3](../tag-3/integration.md).
 
 ## Vergleich Mock vs. echte API
 
-| Eigenschaft | Snapshot (Fallback) | Echte API |
+| Eigenschaft | Datei-Fallback | Echte API |
 |---|---|---|
-| Immer verfügbar | :material-check: Ja (zuletzt gesehene Werte) | :material-close: Nicht garantiert |
-| Echte Daten | :material-close: Nur so aktuell wie letzter Snapshot | :material-check: Ja |
+| Immer verfügbar | Nur solange lokaler Live Server und Datei erreichbar sind | Nicht garantiert |
+| Echte Daten | Feste, als Demo benannte Dateidaten | Gespeicherte Messungen; `recorded_at` prüfen |
 | Einfach zu testen | :material-check: Ja | :material-close: Aufwändiger |
-| Netzwerk nötig | :material-close: Nein | :material-check: Ja |
+| Netzwerk nötig | Lokaler HTTP-Zugriff auf die Datei | Zugriff auf Plattformhost |

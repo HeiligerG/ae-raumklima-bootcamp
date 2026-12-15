@@ -40,14 +40,14 @@ Trainer bietet mehrere **freiwillige Auswahl-Kurzpräsentationen**
 - [ ] Alle Pflichtfeatures funktionieren.
 - [ ] App ist manuell getestet.
 - [ ] Alle bekannten Bugs sind behoben.
-- [ ] Backup-Video ist aufgenommen (für Tag 5).
+- [ ] Falls gewählt: Backup-Video ist aufgenommen (für Tag 5).
 - [ ] Optional: Zusatz-Features eingebaut.
 - [ ] Code committed und auf Branch gepusht.
 
 ## Auswahl-Slots Tag 4 (freiwillig)
 
 Siehe
-[Trainer-Repo, Tag-4-Auswahl-Slots](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/praesentationen/tag-4-kurz/index.md):
+[Trainer-Repo, Tag-4-Auswahl-Slots](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/praesentationen/tag-4-kurz/index.md):
 
 | Slot | Thema |
 |---|---|

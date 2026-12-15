@@ -13,7 +13,7 @@ Du bereitest dich am Morgen vor, mittags ist die Live-Demo.
 
 - Stand von Tag 4 ist fertig (App läuft, optionale Features
   nach Wahl).
-- Du hast **gestern** ein Backup-Video aufgenommen.
+- Falls du ein Backup-Video gewählt hast, liegt es lokal bereit.
 - Du hast die **Demo-Slots** aus dem
   [Trainer-Briefing](https://github.com/HeiligerG/ae-trainer-briefing)
   noch einmal gelesen.
@@ -21,7 +21,7 @@ Du bereitest dich am Morgen vor, mittags ist die Live-Demo.
 ## Schritte
 
 1. [App final durchgehen](#schritt-1-app-final-durchgehen)
-2. [Backup-Video kontrollieren](#schritt-2-backup-video-kontrollieren)
+2. [Backup-Video kontrollieren](#schritt-2-backup-video-kontrollieren-falls-gewahlt)
 3. [Demo-Skript vorbereiten](#schritt-3-demo-skript-vorbereiten)
 4. [Probe-Demo mit Backup-Plan](#schritt-4-probe-demo-mit-backup-plan)
 
@@ -37,12 +37,16 @@ schnell.
 
 ### Vorgehen
 
-- App öffnen: lädt sie in unter 2 Sekunden?
-- Sensor-Dropdown: gibt es **mehrere** Sensoren zur Auswahl?
-- Werte anzeigen: kommen sie vom Server?
+- App öffnen: lädt der bestehende Stand nachvollziehbar und ohne Fehler?
+- Sensor-Dropdown: ist der vereinbarte Sensor bzw. Demo-/Dateieintrag auswählbar?
+- Werte anzeigen: kommen sie von der PE-Plattform, einer getrennten
+  Referenz, Simulation oder Datei? Quelle ehrlich benennen.
 - Status reagiert: zeigt er die richtige Farbe?
-- Fallback-Test: was passiert, wenn du **einmal** die
-  Internet-Verbindung trennst?
+- Fallback-Test: nur API-Anfragen blockieren oder `API_BASE`
+  temporär falsch setzen, lokalen Live Server und `data.json`
+  erreichbar lassen. Nach Live-Lauf und frisch ohne Sensorliste
+  prüfen; danach Blockierung entfernen bzw. Originaladresse
+  wiederherstellen. Die Dateidaten gehören zum Demo-/Dateieintrag.
 
 ### Häufige Stolperfallen
 
@@ -56,7 +60,7 @@ schnell.
 
 ---
 
-## Schritt 2 – Backup-Video kontrollieren
+## Schritt 2 – Backup-Video kontrollieren (falls gewählt)
 
 **Lernziel**: Du hast einen Plan B, falls die App crasht.
 
@@ -76,7 +80,7 @@ es im Notfall zeigen.
 
 - **Video zu lang**. Neu aufnehmen, fokussierter.
 - **Ton schlecht**. Headset benutzen, neu aufnehmen.
-- **WLAN-Fallback-Demo fehlt**. Mit dem Trainer nochmal
+- **Datei-Fallback-Demo mit gezieltem API-Ausfall fehlt**. Mit dem Trainer nochmal
   aufnehmen.
 
 ---
@@ -138,10 +142,10 @@ was bei einem Crash zu tun ist.
 
 ## Definition of Done
 
-- [ ] App öffnet in unter 2 Sekunden.
-- [ ] Backup-Video ist vorhanden, kurz, verständlich.
+- [ ] App öffnet ohne bekannte Fehler; kein neues Performanceziel.
+- [ ] Falls gewählt: Backup-Video ist vorhanden, kurz, verständlich.
 - [ ] Demo-Skript steht (5 min, klare Struktur).
-- [ ] Probe-Lauf durchgeführt.
+- [ ] Bei Bedarf freiwilligen Probe-Lauf durchgeführt.
 - [ ] Keine roten Fehler in der Konsole.
 
 ## Wie weiter?
@@ -150,6 +154,6 @@ was bei einem Crash zu tun ist.
 
 ## Wo gibt's Hilfe?
 
-- [Trainer-Briefing, Demo-Moderation](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/praesentationen/tag-5-demo.md)
-- [Trainer-Briefing, Risiken & Fallbacks](https://github.com/HeiligerG/ae-trainer-briefing/blob/bootcamp-v2/docs/risiken-und-fallbacks.md) (Szenario 5: Demo schlägt fehl)
+- [Trainer-Briefing, Demo-Moderation](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/praesentationen/tag-5-demo.md)
+- [Trainer-Briefing, Risiken & Fallbacks](https://github.com/HeiligerG/ae-trainer-briefing/blob/master/docs/risiken-und-fallbacks.md) (Szenario 5: Demo schlägt fehl)
 - Trainer (1:1).

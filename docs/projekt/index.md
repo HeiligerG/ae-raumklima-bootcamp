@@ -21,8 +21,8 @@ sind.
 - [Definition of Done](definition-of-done.md) – wann ist eine
   Aufgabe fertig?
 - [Backlog](backlog.md) – alle Aufgaben, sortiert nach Pflicht/Optional
-- [Fallback-Daten & Snapshot](mockdaten.md) – `data.json` als
-  Initial-Fallback
-- [Demo-Checkliste](demo-checkliste.md) – Showtime am Tag 4
+- [Fallback-Daten](mockdaten.md) – `data.json` als
+  Datei-Fallback
+- [Demo-Checkliste](demo-checkliste.md) – Showtime am Tag 5
 - [Quellen und KI-Verbot](quellen.md) – W3Schools, MDN, **keine KI**
   erlaubt

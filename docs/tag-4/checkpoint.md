@@ -2,17 +2,18 @@
 
 ## :material-clipboard-check-outline: Tagesabschluss vor der Demo
 
-Der letzte Checkpoint vor der grossen Demo. Bist du bereit?
+Ein freiwilliger Selbstcheck vor der Demo an Tag 5. Er prüft den
+bestehenden Pflichtstand aus Tag 1–3, keine neuen Tag-4-Aufgaben.
 
 ## Pflicht-Check
 
-- [ ] Dashboard zeigt Raumname, Temperatur, Luftfeuchtigkeit
-- [ ] Status wird korrekt berechnet (gut/kritisch/schlecht)
+- [ ] Dashboard zeigt Temperatur, Luftfeuchtigkeit und Sensor-Auswahl
+- [ ] Temperaturstatus wird nach R1 berechnet (gut/kritisch/schlecht)
 - [ ] Statusfarbe passt zum Status
 - [ ] Daten werden aus JSON oder API geladen
-- [ ] Fehlerfall wird angezeigt
+- [ ] Datei-Fallback und Konsolenwarnung bei gezieltem API-Ausfall geprüft
 - [ ] Verlaufsliste ist sichtbar
-- [ ] Admin-Seite funktioniert
+- [ ] Sensor-Dropdown funktioniert, Auswahl und Daten passen zusammen
 - [ ] App ist getestet
 - [ ] Code ist committed und auf deinen Branch gepusht
 
@@ -21,10 +22,10 @@ Der letzte Checkpoint vor der grossen Demo. Bist du bereit?
 - [ ] Demo-Skript ist fertig (Stichwortkarten oder Notizen)
 - [ ] Du weisst, was du in welcher Reihenfolge zeigst
 - [ ] App läuft im Vollbild
-- [ ] Du hast mindestens 2× durchlaufen (Probe-Demo)
-- [ ] Zeit passt (5–10 Minuten)
+- [ ] Bei Bedarf eine Probe-Demo durchgeführt (freiwilliges Angebot)
+- [ ] Zeit passt (ungefähr 5 Minuten pro Person im Tagesrahmen)
 - [ ] Beamer/Projektor ist getestet
-- [ ] Backup-Video aufgenommen (für Notfall)
+- [ ] Optionales Backup-Video aufgenommen (für Notfall)
 
 ## Optionale Features (falls gemacht)
 

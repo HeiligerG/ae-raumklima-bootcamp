@@ -53,10 +53,10 @@ führt **nach unten** zum eigentlichen Schritt-Inhalt.
 
 Beispiel:
 
-> 1. [Temperatur im DOM anzeigen](#schritt-1-temperatur-im-dom-anzeigen)
-> 2. [Luftfeuchtigkeit daneben anzeigen](#schritt-2-luftfeuchtigkeit-daneben-anzeigen)
-> 3. [Karten stylen](#schritt-3-karten-stylen)
-> 4. [Verlaufsliste anlegen](#schritt-4-verlaufsliste-anlegen)
+> 1. Temperatur im DOM anzeigen – Zielanker: `#schritt-1-temperatur-im-dom-anzeigen`
+> 2. Luftfeuchtigkeit daneben anzeigen – Zielanker: `#schritt-2-luftfeuchtigkeit-daneben-anzeigen`
+> 3. Karten stylen – Zielanker: `#schritt-3-karten-stylen`
+> 4. Verlaufsliste anlegen – Zielanker: `#schritt-4-verlaufsliste-anlegen`
 
 ### 5. Schritt-Inhalte (einer pro Anker)
 
@@ -139,10 +139,10 @@ Verweise auf:
 >
 > **Schritte**:
 >
-> 1. [Temperatur im DOM anzeigen](#schritt-1)
-> 2. [Luftfeuchtigkeit daneben](#schritt-2)
-> 3. [Karten stylen](#schritt-3)
-> 4. [Verlaufsliste](#schritt-4)
+> 1. Temperatur im DOM anzeigen (demonstrativer Zielanker: `#schritt-1`)
+> 2. Luftfeuchtigkeit daneben (`#schritt-2`)
+> 3. Karten stylen (`#schritt-3`)
+> 4. Verlaufsliste (`#schritt-4`)
 >
 > ---
 >
@@ -158,7 +158,7 @@ Verweise auf:
 >
 > ```javascript
 > function updateTemp(value) {
->   document.getElementById('temp-card').textContent = value + ' °C';
+>   document.getElementById('temp-value').textContent = value + ' °C';
 > }
 > ```
 >

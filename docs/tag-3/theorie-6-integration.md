@@ -24,26 +24,30 @@ Wir nutzen es nur als Daten-Quelle.
    Happen 2 (Fallback-Strategie).
 
 ```javascript
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://<host>:8080/api/v1';
 ```
 
 ## Wie die App verbunden wird
 
 ```javascript
-async function start() {
-  await fillSensorDropdown();           // lädt Sensoren vom Server
-  const initialSerial = document.getElementById('sensor-select').value;
-  await updateView(initialSerial);      // lädt Daten + zeigt sie an
-}
-
-async function updateView(serial) {
-  const items = await getBundles(serial);
-  renderValues(items[0]);                // neueste Werte anzeigen
-  renderHistory(items);                 // Verlauf anzeigen
-}
-
-start();
+// Ersetzt die bisherigen Startaufrufe, nicht zusätzlich einfügen.
+fillSensors();                         // Sensorliste separat laden
+loadAndRender('DEMO-001');              // Start auch ohne Sensorliste
 ```
+
+Dieses Anschlussbeispiel verwendet `fillSensors` und die
+gemeinsame Ladefunktion `loadAndRender` aus dem Hauptprojekt.
+Sie sperrt die Auswahl bis nach API-/Dateiabruf und Darstellung;
+`finally` gibt sie auch bei Fehlern frei. Die Default-Option
+hat den Wert `DEMO-001` (bekannte Seriennummer vom Trainer);
+die Sensorliste wählt nicht still einen anderen Sensor aus.
+Beim Datei-Fallback setzt `getBundles` die Auswahl wieder auf
+diesen Demo-/Dateieintrag zurück, wie im [Projekt](integration.md).
+`<host>` ist der Plattformhost vom Trainer. `API_BASE` enthält
+Port und `/api/v1`, aber keinen vollständigen Sensor-Endpunkt.
+Eine andere Demo-Seriennummer muss an allen Stellen passen:
+HTML-Option (Wert/Text), `fillSensors`-`querySelector` und
+Demo-Überspringen, `getBundles`-Fallback, Startaufruf und Konsolentests.
 
 ## Wenn der Server **nicht** läuft
 
@@ -51,13 +55,17 @@ Die App nutzt den **Fallback** aus Happen 2 und holt die Daten
 aus `data.json`. Du kannst also auch ohne Server entwickeln und
 testen.
 
-**Test-Variante** ohne Server:
+**Test-Variante** mit gezieltem API-Ausfall:
 
 1. App öffnen, Console (F12) öffnen.
-2. DevTools → Network → **Offline** anhaken.
-3. Seite neu laden.
+2. In den DevTools nur `http://<host>:8080/api/v1/*` blockieren
+   oder `API_BASE` vorübergehend auf einen falschen API-Pfad setzen.
+   Lokalen Live Server und `data.json` erreichbar lassen.
+3. Nach einem Live-Lauf Sensor wechseln; danach frisch neu laden,
+   nun auch ohne Sensorliste.
 4. Daten kommen aus `data.json`. In der Console steht eine
-   Warnung.
+   Warnung. Die Auswahl zeigt den Demo-/Dateieintrag.
+5. Blockierung aufheben bzw. Originaladresse wiederherstellen.
 
 ## Was noch fehlt (Stretch)
 
@@ -70,9 +78,9 @@ Diese Features sind **freiwillig** und kommen in Tag 4 dran.
 
 ## Probier es aus
 
-Im Idealfall hast du den SuvaSense-Server bereits laufen
-(`./gradlew run` o. ä.). Falls nein: nicht schlimm, der Fallback
-greift.
+Im Idealfall ist die gewählte SuvaSense-Plattform bereits
+erreichbar (Adresse vom Trainer). Falls nein: nicht schlimm,
+der Fallback greift, solange lokaler Live Server und Datei erreichbar sind.
 
 ## Mehr Infos
 

@@ -9,14 +9,16 @@ Du kannst aus einem **Temperaturwert** einen **Status** ableiten
 
 ## Was ist eine Statuslogik?
 
-Die App soll zeigen, ob die Luft **gut**, **kritisch** oder
-**schlecht** ist. Wir haben **Schwellenwerte**:
+Die App zeigt einen **Temperaturstatus** nach dem Bootcampmodell
+R1: **gut**, **kritisch** oder **schlecht**. Das ist keine
+Gesamtbewertung der Luftqualität; Feuchte wird nur angezeigt.
+Wir haben **Schwellenwerte**:
 
 | Status | Temperatur | Bedeutung |
 |---|---|---|
-| **gut** | 20 – 26 °C | Alles in Ordnung. |
-| **kritisch** | 18 – 20 oder 26 – 28 °C | Noch okay, aber am Rand. |
-| **schlecht** | unter 18 oder über 28 °C | Nicht mehr akzeptabel. |
+| **gut** | 20–26 °C einschliesslich | Innerer Bereich von R1. |
+| **kritisch** | 18 bis unter 20 oder über 26 bis 28 °C | Äusserer Bereich von R1. |
+| **schlecht** | unter 18 oder über 28 °C | Ausserhalb des R1-Bereichs. |
 
 Die genauen Schwellen stehen in [`docs/projekt/edb.md`](../projekt/edb.md).
 
@@ -41,7 +43,9 @@ function tempStatus(temperature) {
 
 ## Status ins DOM schreiben
 
-Wir haben drei Elemente im HTML:
+Das folgende isolierte DOM-Beispiel zeigt eine alternative
+Darstellung mit drei Elementen, nicht den Ersatz der
+Projektfunktion `showStatus(items)`. Wir haben drei Elemente im HTML:
 
 ```html
 <p id="status-good" class="status" hidden>Gut</p>

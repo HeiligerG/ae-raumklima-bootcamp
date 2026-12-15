@@ -16,7 +16,7 @@ Du schickst eine URL, der Server antwortet mit **JSON**.
 ## Beispiel: Sensormesswerte laden
 
 ```
-GET http://localhost:3000/sensors/abc-123/readings?page=1&page_size=10
+GET http://<host>:8080/api/v1/sensors/abc-123/readings?page=1&page_size=10
 ```
 
 So liest du die URL:
@@ -24,7 +24,7 @@ So liest du die URL:
 | Teil | Was es bedeutet |
 |---|---|
 | `GET` | HTTP-Methode. Wir **holen** Daten. |
-| `http://localhost:3000` | Basis-URL des Servers. |
+| `http://<host>:8080/api/v1` | API-Basisadresse der gewählten Plattform. |
 | `/sensors/abc-123/readings` | Pfad. Sensor mit der ID `abc-123`. |
 | `?page=1&page_size=10` | Query-Parameter. Seite 1, 10 Einträge pro Seite. |
 
@@ -36,19 +36,19 @@ Der Server liefert **JSON**:
 {
   "page": 1,
   "page_size": 10,
-  "total": 42,
   "items": [
     {
-      "timestamp": "2024-01-01T08:30:00Z",
-      "temperature": 23.4,
-      "humidity": 42.0
+      "recorded_at": "2024-01-01T08:30:00Z",
+      "readings": { "bme680": { "temp_c": 23.4, "hum_pct": 42.0 } }
     }
   ]
 }
 ```
 
-- `page`, `page_size`, `total` sind Meta-Daten.
+- `page` und `page_size` sind Meta-Daten (hier ein Antwortauszug).
 - `items` ist die **Liste** der Messwerte.
+- `recorded_at` ist die Messzeit; `readings.bme680` enthält
+  `temp_c` und `hum_pct`, wie in `app/data.json`.
 
 > Hinweis: Das Datum oben ist ein **technisches Beispiel** für die
 > ISO-8601-Form. Es ist **kein** Bootcamp-Datum.
@@ -59,7 +59,7 @@ Du baust die URL **zusammen**. Nimm nicht die volle URL als
 String, sondern **kombiniere** Teile:
 
 ```javascript
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://<host>:8080/api/v1';
 const serial = 'abc-123';
 const url = API_BASE + '/sensors/' + serial + '/readings?page=1&page_size=10';
 ```
@@ -77,12 +77,17 @@ Beides ist gleich. Template-Strings sind **lesbarer**.
 Konsole (F12):
 
 ```javascript
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://<host>:8080/api/v1';
 const url = `${API_BASE}/sensors/abc-123/readings?page=1&page_size=10`;
 url;
 ```
 
 Du siehst die fertige URL als String.
+
+Ersetze `<host>` durch die Hostname/IP-Angabe vom Trainer.
+Auf deinem Laptop wäre `localhost` dein eigener Rechner, nicht
+der entfernte Plattformhost. Die API-Basis endet bei `/api/v1`;
+erst mit `/sensors/...` und Query wird sie zum vollständigen Endpunkt.
 
 ## Mehr Infos
 

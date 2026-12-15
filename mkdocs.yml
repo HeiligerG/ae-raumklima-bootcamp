@@ -101,13 +101,14 @@ nav:
       - "Git Basics": start/git-basics.md
       - "Curriculum V2": curriculum-v2.md
       - "Sprachstil V2": sprachstil-v2.md
+      - "Changelog": changelog.md
   - Projekt:
       - projekt/ueberblick.md
       - "Architektur": projekt/architektur.md
       - "SuvaSense-Backend": projekt/suvasense-backend.md
       - "Backlog": projekt/backlog.md
       - "Definition of Done": projekt/definition-of-done.md
-      - "Fallback-Daten & Snapshot": projekt/mockdaten.md
+      - "Fallback-Daten": projekt/mockdaten.md
       - "Fallback-Strategie (V2)": projekt/fallback-strategie.md
       - "API-Vertrag": projekt/api-vertrag.md
       - "MQTT-Ingest-Vertrag": projekt/ingest-vertrag.md
@@ -129,7 +130,8 @@ nav:
       - "Theorie: CSS-Grundlagen": tag-1/theorie-4-css-grundlagen.md
       - "Theorie: CSS-Flexbox": tag-1/theorie-5-css-flexbox.md
       - "Theorie: Responsive Design": tag-1/theorie-6-responsive.md
-      - "Übung: Raumkarte": tag-1/uebung-raumkarte.md
+      - "Übung: Erste Webseite (V2)": uebungen/tag-1/aufgabe.md
+      - "Zusatzübung: Raumkarte (ältere Variante)": tag-1/uebung-raumkarte.md
       - "Projekt: Dashboard": tag-1/projekt-dashboard.md
       - "Checkpoint": tag-1/checkpoint.md
   - "Tag 2":
@@ -140,9 +142,10 @@ nav:
       - "Theorie: fetch + async/await": tag-2/theorie-4-fetch-async.md
       - "Theorie: Statuslogik": tag-2/theorie-5-statuslogik.md
       - "Theorie: Verlaufsliste": tag-2/theorie-6-verlaufsliste.md
-      - "Übung: Daten laden": tag-2/uebung-daten-laden.md
+      - "Übung: Daten laden (V2)": uebungen/tag-2/aufgabe.md
+      - "Zusatzübung: Daten laden (ältere Variante)": tag-2/uebung-daten-laden.md
       - "Projekt: Statuslogik & Verlauf": tag-2/projekt-statuslogik-verlauf.md
-      - "Schnittstellen (Joint-Session)": tag-2/schnittstellen.md
+      - "Schnittstellen (Referenz)": tag-2/schnittstellen.md
       - "Checkpoint": tag-2/checkpoint.md
   - "Tag 3":
       - tag-3/index.md
@@ -152,7 +155,7 @@ nav:
       - "Theorie: Fehlerbehandlung": tag-3/theorie-4-fehlerbehandlung.md
       - "Theorie: Layout finalisieren": tag-3/theorie-5-layout.md
       - "Theorie: Integration (Stretch)": tag-3/theorie-6-integration.md
-      - "Retro": tag-3/retro.md
+      - "Retro (optional)": tag-3/retro.md
       - "Projekt: Verlaufsliste (Tag 2)": tag-2/projekt-statuslogik-verlauf.md
       - "Projekt: Integration": tag-3/integration.md
       - "Checkpoint": tag-3/checkpoint.md

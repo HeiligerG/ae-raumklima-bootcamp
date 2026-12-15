@@ -62,8 +62,8 @@ async function getBundles(serial) {
   } catch (apiError) {
     console.warn('API nicht erreichbar, fallback auf data.json:', apiError);
     const response = await fetch('data.json');
-    const items = await response.json();
-    return items;
+    const data = await response.json();
+    return data.items;
   }
 }
 ```
@@ -79,7 +79,7 @@ geht, springt JavaScript in den `catch`-Block.
 
 **Zeile 3**: `const url = …` – Wir bauen die URL zum Server.
 `API_BASE` ist eine Konstante, die wir vorher definiert haben
-(z. B. `http://localhost:3000`).
+(z. B. `http://<host>:8080/api/v1`, mit dem Plattformhost vom Trainer).
 
 **Zeile 4**: `const response = await fetch(url);` – Wir rufen den
 Server an. `await` heisst: **Warte**, bis der Server antwortet.
@@ -104,10 +104,12 @@ aktiv war.
 **Zeile 10**: `const response = await fetch('data.json');` – Wir
 laden die lokale Fallback-Datei.
 
-**Zeile 11**: `const items = await response.json();` – Wir lesen
+**Zeile 11**: `const data = await response.json();` – Wir lesen
 sie als JSON.
 
-**Zeile 12**: `return items;` – Wir geben die lokalen Daten zurück.
+**Zeile 12**: `return data.items;` – Wir geben wie im API-Pfad
+die Liste aus dem Objekt zurück. Die Bundles verwenden
+`recorded_at` und `readings.bme680.temp_c`/`hum_pct`.
 
 **Zeile 13**: `}` – Ende der Funktion.
 
@@ -122,8 +124,8 @@ sie als JSON.
 
 ### Wann greift der Fallback **nicht**?
 
-- Wenn der Server **mit einem Fehler antwortet, aber der Aufruf
-  technisch klappt** – dann läuft der Fallback.
+- Wenn der Server gültige Daten mit HTTP 200 liefert, auch wenn
+  deren Messzeit alt ist. Alte Messwerte sind kein API-Ausfall.
 - Wenn die App **gar nicht gestartet** ist – dann läuft gar nichts.
 - Wenn die Datei `data.json` **fehlt** – dann wirft der Fallback
   selbst einen Fehler. Das ist **bewusst** so. In Tag 4 fügen wir
@@ -142,23 +144,39 @@ als **freiwillige Features** dazukommen.
 
 ## Wie teste ich den Fallback?
 
-Test 1: **Server "killen"** während die App läuft.
+Test 1: **Nur API-Anfragen blockieren** nach einem Live-Lauf.
 
 1. Starte die App normal. Daten kommen vom Server.
-2. Stoppe den Server (z. B. mit `Ctrl+C` im Terminal, wo der
-   Server läuft).
-3. Drücke den Refresh-Knopf der App (oder lade die Seite neu).
-4. **Erwartet**: Die App zeigt weiter Daten aus `data.json`.
+2. Blockiere in den DevTools gezielt
+   `http://<host>:8080/api/v1/*` (Request Blocking).
+   Lasse lokalen Live Server und `data.json` erreichbar.
+3. Löse einen Sensorwechsel aus und lade danach die Seite frisch
+   neu, nun auch ohne verfügbare Sensorliste.
+4. **Erwartet**: Karten, Verlauf und Status zeigen die Daten aus
+   `data.json`. Die Auswahl steht auf dem Demo-/Dateieintrag,
+   nicht auf einem anderen zuvor gewählten Sensor.
    In der Konsole (F12) steht:
-   `API nicht erreichbar, fallback auf data.json: TypeError: failed to fetch`
+   `API nicht erreichbar, fallback auf data.json: …`
+5. Entferne die Blockierung und prüfe den Live-Aufruf erneut.
 
-Test 2: **Offline-Modus** im Browser.
+Test 2: **Temporär falsche API-Basisadresse**.
 
 1. Starte die App normal. Daten kommen vom Server.
-2. Öffne die DevTools (F12). Gehe zum Tab "Network".
-3. Aktiviere "Offline" (oben in der Network-Toolbar).
-4. Lade die Seite neu.
-5. **Erwartet**: Daten aus `data.json`. Warnung in der Konsole.
+2. Notiere `API_BASE` und ersetze sie vorübergehend durch
+   `http://<host>:8080/api-test-nicht-vorhanden`.
+3. Speichern und frisch neu laden. Lokaler Live Server und Datei
+   bleiben unverändert erreichbar.
+4. **Erwartet**: Auch ohne Sensorliste erscheinen Dateidaten und
+   Warnung; die Auswahl zeigt den Demo-/Dateieintrag.
+5. Stelle die Originaladresse wieder her und prüfe den Live-Aufruf.
+
+Der Browser-Offline-Modus kann auch App und Datei blockieren;
+dieser Fallback garantiert deshalb keinen vollständigen Offlinebetrieb.
+Im Hauptprojekt startet ein expliziter Messwertaufruf unabhängig
+von der Sensorliste. Beim Datei-Fallback setzt `getBundles` die
+Auswahl auf den bekannten Demo-/Dateieintrag zurück (siehe
+[Projekt Tag 3](../tag-3/integration.md)); das Ladebeispiel oben
+zeigt nur die beiden Datenpfade.
 
 ## Warum ist das gut so?
 
@@ -175,7 +193,7 @@ Test 2: **Offline-Modus** im Browser.
 |---|---|
 | **T52** (Übung Tag 3) | Lernende bauen den Fallback in einer Übung selbst ein. |
 | **T63** (Projekt Tag 3) | Lernende bauen den Fallback in die echte App ein. |
-| **T81** (Code-Quality-Check) | Querprüfung: nirgendwo darf `localStorage` auftauchen. |
+| **T81** (Code-Quality-Check) | Pflichtpfad bleibt ohne `localStorage`; freiwillige Erweiterungen separat benennen. |
 
 ## Verwandte Seiten
 

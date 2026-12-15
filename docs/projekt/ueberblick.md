@@ -37,14 +37,14 @@ REST-API.
 
 ### Was die App können muss (Pflichtumfang)
 
-- [ ] Dashboard mit Seriennummer (oder Raumname), Temperatur, Luftfeuchtigkeit
-- [ ] Status-Anzeige: gut / kritisch / schlecht (Schwellenwerte werden **von EDB vorgegeben**, nicht selbst gewählt – siehe [EDB-Schwellenwerte](edb.md))
+- [ ] Dashboard mit Temperatur und Luftfeuchtigkeit, Sensor-Auswahl nach Seriennummer
+- [ ] Temperaturstatus: gut / kritisch / schlecht nach dem abgestimmten [Bootcampmodell R1](edb.md)
 - [ ] Daten vom **SuvaSense-Backend** laden
-- [ ] Snapshot-Fallback aus `localStorage`, wenn das Backend nicht erreichbar ist
-- [ ] Fehlerfall anzeigen (z. B. «Keine Daten verfügbar»)
+- [ ] Datei-Fallback aus `data.json`, wenn der API-Aufruf fehlschlägt
+- [ ] Fehler in der Konsole nachvollziehen (zusätzliche Fehler-UI optional)
 - [ ] Verlauf der letzten Messungen anzeigen (Push-Bundle-Modus)
-- [ ] Einfache Admin-Seite für Sensor-Auswahl oder Grenzwerte
-- [ ] Demo vorbereiten und präsentieren
+- [ ] Einfaches Admin-Panel mit Sensor-Dropdown
+- [ ] Demo an Tag 5 vorbereiten und präsentieren
 
 ### Was die App zusätzlich können kann (optional)
 
@@ -71,16 +71,19 @@ Keine Frameworks, kein Build-Tool – reines HTML, CSS und JavaScript.
 
 ## Statuslogik
 
-Die genauen Schwellwerte werden im Projektlauf evaluiert. Ein sinnvoller Startwert ist:
+Das abgestimmte Bootcampmodell **R1** bewertet ausschliesslich die
+Temperatur. Die Feuchte wird angezeigt, fliesst aber nicht in diesen Status ein:
 
 | Status | Bedingung |
 |--------|-----------|
-| :material-check-circle: Gut | Temperatur 20–24 °C **und** Luftfeuchtigkeit 40–60 % |
-| :material-alert: Kritisch | Temperatur 18–26 °C **oder** Luftfeuchtigkeit 30–70 % |
-| :material-close-circle: Schlecht | Alles ausserhalb |
+| :material-check-circle: Gut | 20–26 °C einschliesslich beider Grenzen |
+| :material-alert: Kritisch | 18 bis unter 20 °C oder über 26 bis 28 °C |
+| :material-close-circle: Schlecht | Unter 18 °C oder über 28 °C |
 
-Diese Logik bleibt 1:1 wie bisher; die Eingabewerte kommen neu aus
-`readings.bme680.temp_c` und `readings.bme680.hum_pct`.
+`tempStatus` bleibt unverändert. Der Temperaturwert kommt aus
+`readings.bme680.temp_c`, die separate Feuchteanzeige aus
+`readings.bme680.hum_pct`. R1 ist ein Lernmodell, keine umfassende
+Bewertung der Luftqualität oder Gesundheitswarnung.
 
 ## Datenquelle
 
@@ -111,11 +114,11 @@ Im Bootcamp sind die **BME680-Werte** (`temp_c`, `hum_pct`) garantiert.
 Andere Sensortypen können vorhanden sein oder nicht – die App behandelt
 sie als optional.
 
-!!! info "Snapshot-Fallback"
-    Beim ersten erfolgreichen API-Aufruf speichert die App das
-    aktuelle Daten-Array in `localStorage`. Wenn das Backend später
-    nicht erreichbar ist, fällt die App automatisch auf diesen
-    Snapshot zurück. So funktioniert die Demo auch bei WLAN-Ausfall.
+!!! info "Datei-Fallback"
+    Schlägt der API-Aufruf fehl, lädt die App `data.json` mit
+    demselben Objekt-mit-`items`-Aufbau. Kein `localStorage` im
+    Pflichtpfad. Lokaler Live Server und Datei müssen erreichbar
+    bleiben; das ist keine Garantie für vollständigen Offlinebetrieb.
 
 ## Datenmodell (App-Seite)
 
@@ -139,6 +142,6 @@ Optional können weitere Sensortypen vorhanden sein (`veml7700`, `mpu6050`, `sys
 |-----|-------------|
 | Tag 1 | Dashboard-Grundlayout steht, ein Sensor wird statisch angezeigt |
 | Tag 2 | Daten werden geladen, Statuslogik funktioniert, Verlauf sichtbar |
-| Tag 3 | Snapshot-Fallback implementiert, Layout finalisiert, Live-Integration mit SuvaSense |
-| Tag 4 | Pflichtumfang komplett, getestet, Demo vorbereitet |
+| Tag 3 | Sensor-Dropdown und Datei-Fallback getestet, Layout finalisiert, API angebunden |
+| Tag 4 | Freies Arbeiten: offene Punkte, Tests, Polish, optionale Features oder Demo-Vorbereitung |
 | Tag 5 | Präsentation & Abschluss |
